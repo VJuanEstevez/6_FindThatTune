@@ -12,6 +12,7 @@ const startArea = document.querySelector("[data-game-start-area]");
 const restartButton = document.querySelector("[data-game-restart]");
 const round = document.querySelector("[data-game-round]");
 const result = document.querySelector("[data-game-result]");
+const gameDeckContainer = document.querySelector("[data-game-deck]");
 const statusText = document.querySelector("[data-game-status]");
 const progress = document.querySelector("[data-game-progress]");
 const optionsContainer = document.querySelector("[data-game-options]");
@@ -49,6 +50,9 @@ const summary = document.querySelector("[data-game-summary]");
 const historyBody = document.querySelector("[data-game-history]");
 
 const audio = new Audio();
+const deck = document.querySelector("[data-deck]");
+let deckHomeParent = deck?.parentElement ?? null;
+let deckHomeNext = deck?.nextElementSibling ?? null;
 const emptyStats = () => ({
   playerName: "",
   played: 0,
@@ -176,6 +180,30 @@ const stopAudio = () => {
   progress.value = "0";
 };
 
+const moveDeckToGame = () => {
+  if (!deck || !gameDeckContainer || deck.parentElement === gameDeckContainer) {
+    return;
+  }
+  if (!deckHomeParent) {
+    deckHomeParent = deck.parentElement;
+  }
+  if (!deckHomeNext) {
+    deckHomeNext = deck.nextElementSibling;
+  }
+  gameDeckContainer.append(deck);
+};
+
+const moveDeckHome = () => {
+  if (!deck || !deckHomeParent || deck.parentElement === deckHomeParent) {
+    return;
+  }
+  if (deckHomeNext && deckHomeNext.parentElement === deckHomeParent) {
+    deckHomeParent.insertBefore(deck, deckHomeNext);
+  } else {
+    deckHomeParent.append(deck);
+  }
+};
+
 const playFragment = () => {
   if (!current?.previewUrl) {
     return;
@@ -270,14 +298,20 @@ const handleAnswer = (option, button) => {
   answerAlbum.textContent = current.album || "Álbum desconocido";
 
   result.hidden = false;
+  const answerBlock = result.querySelector(".game__answer");
+  if (answerBlock) {
+    answerBlock.hidden = true;
+  }
   nextButton.hidden = false;
   feedback.hidden = false;
   repeatButton.disabled = true;
   progress.value = "100";
   playTrack(current, [current]);
+  moveDeckToGame();
 };
 
 const endGame = () => {
+  moveDeckHome();
   stopAudio();
   pausePlayback();
   round.hidden = true;
@@ -293,6 +327,7 @@ const endGame = () => {
 };
 
 const startRound = async (reset = false) => {
+  moveDeckHome();
   stopAudio();
   pausePlayback();
 
@@ -455,6 +490,9 @@ export const initGame = () => {
 
   document.addEventListener("viewchange", (event) => {
     stopAudio();
+    if (event.detail.view !== "game") {
+      moveDeckHome();
+    }
     if (event.detail.view === "game") {
       startArea.hidden = false;
       board.hidden = true;

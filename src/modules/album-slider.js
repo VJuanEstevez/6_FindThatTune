@@ -1,6 +1,7 @@
 import { fetchTrendingArtists } from "./albums.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
+import { createShareButton } from "./share.js";
 
 const AUTOPLAY_DELAY = 5500;
 
@@ -10,6 +11,10 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let albums = [];
 let currentIndex = 0;
 let timerId = null;
+let accumulatedWheelX = 0;
+let lastWheelStepAt = 0;
+let swipeStartX = null;
+let suppressClick = false;
 let isPaused = false;
 let track = null;
 let slides = [];
@@ -67,7 +72,7 @@ const createSlide = (album, index, queue) => {
   meta.append(genre, release);
   body.append(meta);
 
-  card.append(cover, body);
+  card.append(cover, body, createShareButton(album, "share-button album-slider__share"));
 
   card.classList.add("is-playable");
   card.tabIndex = 0;
@@ -193,6 +198,67 @@ const render = () => {
 
   const viewport = create("div", "album-slider__viewport");
   viewport.append(track);
+
+  // Desplazamiento con scroll horizontal (trackpad / rueda con Shift)
+  viewport.addEventListener(
+    "wheel",
+    (event) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
+        return;
+      }
+      event.preventDefault();
+      // Enfriamiento entre pasos: la inercia del trackpad no debe
+      // encadenar saltos más rápido que la transición del slider
+      const now = performance.now();
+      if (now - lastWheelStepAt < 900) {
+        accumulatedWheelX = 0;
+        return;
+      }
+      accumulatedWheelX += event.deltaX;
+      if (Math.abs(accumulatedWheelX) < 160) {
+        return;
+      }
+      goTo(currentIndex + (accumulatedWheelX > 0 ? 1 : -1));
+      accumulatedWheelX = 0;
+      lastWheelStepAt = now;
+      resetAutoplay();
+    },
+    { passive: false },
+  );
+
+  // Swipe táctil horizontal sobre el viewport
+  viewport.addEventListener("pointerdown", (event) => {
+    swipeStartX = event.clientX;
+  });
+  viewport.addEventListener("pointercancel", () => {
+    swipeStartX = null;
+  });
+  viewport.addEventListener("pointerup", (event) => {
+    if (swipeStartX === null) {
+      return;
+    }
+    const deltaX = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(deltaX) < 40) {
+      return;
+    }
+    suppressClick = true;
+    goTo(currentIndex + (deltaX < 0 ? 1 : -1));
+    resetAutoplay();
+  });
+  // Tras un swipe, el click de la tarjeta no debe reproducirla
+  viewport.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressClick) {
+        return;
+      }
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
   slider.replaceChildren(viewport, controls);
   goTo(0);
 };

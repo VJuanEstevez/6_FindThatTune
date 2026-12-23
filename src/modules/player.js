@@ -2,6 +2,7 @@ import { getItemId } from "./favorites.js";
 import { openArtist } from "./artist-modal.js";
 import { showView } from "./navigation.js";
 import { setMarqueeText } from "./marquee.js";
+import { shareItem } from "./share.js";
 
 const player = document.querySelector("[data-player]");
 const cover = document.querySelector("[data-player-cover]");
@@ -12,6 +13,7 @@ const toggleButton = document.querySelector("[data-player-toggle]");
 const prevButton = document.querySelector("[data-player-prev]");
 const nextButton = document.querySelector("[data-player-next]");
 const queueToggle = document.querySelector("[data-player-queue-toggle]");
+const shareButton = document.querySelector("[data-player-share]");
 const queuePanel = document.querySelector("[data-player-queue]");
 const queueList = document.querySelector("[data-player-queue-list]");
 
@@ -93,6 +95,10 @@ const updateInfo = (item) => {
   cover.src = item.artwork;
   cover.alt = `Portada de ${item.title}`;
   progress.value = "0";
+  if (shareButton) {
+    shareButton.disabled = false;
+    shareButton.setAttribute("aria-label", `Compartir ${item.title} de ${item.artist}`);
+  }
   if (queuePanel && !queuePanel.hidden) {
     renderQueuePanel();
   }
@@ -306,6 +312,12 @@ export const initPlayer = () => {
   }
 
   toggleButton.addEventListener("click", togglePlayback);
+  shareButton?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (currentItem) {
+      shareItem(currentItem);
+    }
+  });
   prevButton.addEventListener("click", () => step(-1));
   nextButton.addEventListener("click", () => step(1));
   queueToggle.addEventListener("click", (event) => {

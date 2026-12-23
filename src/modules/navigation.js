@@ -19,6 +19,7 @@ const setView = (viewName) => {
     views.forEach((view) => {
       view.hidden = view.dataset.view !== viewName;
     });
+    document.body.dataset.view = viewName;
     document.dispatchEvent(new CustomEvent("viewchange", { detail: { view: viewName } }));
   };
 

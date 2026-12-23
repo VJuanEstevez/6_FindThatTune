@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter";
 import "./styles.css";
 import { initNavigation } from "./modules/navigation.js";
 import { initSearch } from "./modules/search.js";

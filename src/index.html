@@ -14,6 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Find that song" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <script>
       // Aplica el tema guardado antes del primer pintado para evitar un parpadeo.
@@ -37,18 +38,13 @@
       <aside class="drawer" id="drawer" data-drawer>
         <div class="drawer__brand">
           <span class="drawer__logo">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="5" />
-              <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
-            </svg>
+            <img
+              class="drawer__logo-image"
+              src="./icons/icon-512.png"
+              alt=""
+              width="512"
+              height="512"
+            />
           </span>
           <h1 class="drawer__title">Find that <span>song</span></h1>
         </div>
@@ -233,17 +229,13 @@
           </button>
 
           <span class="header__logo" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              focusable="false"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="5" />
-              <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
-            </svg>
+            <img
+              class="header__logo-image"
+              src="./icons/icon-512.png"
+              alt=""
+              width="512"
+              height="512"
+            />
           </span>
 
           <search class="header__search">
@@ -271,6 +263,29 @@
                 placeholder="Buscar canciones, artistas o álbumes..."
                 autocomplete="off"
               />
+              <button
+                class="search-form__voice"
+                type="button"
+                data-voice-search
+                aria-label="Buscar por voz"
+                title="Buscar por voz"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10a7 7 0 0 1-14 0" />
+                  <path d="M12 17v4" />
+                  <path d="M8 21h8" />
+                </svg>
+              </button>
               <button class="search-form__submit" type="submit">
                 <svg
                   class="search-form__submit-icon"
@@ -306,7 +321,7 @@
               </div>
             </div>
 
-            <h3 class="album-slider__heading">Artistas en tendencia</h3>
+
 
             <div class="album-slider" data-album-slider>
               <p class="album-slider__status" role="status">Cargando discos...</p>
@@ -315,10 +330,7 @@
 
           <section class="home" data-view="search" aria-labelledby="search-title" hidden>
             <div class="home__heading">
-              <div>
-                <h2 class="home__title" id="search-title">Buscar</h2>
-                <p class="home__subtitle">Artistas en tendencia</p>
-              </div>
+              <div></div>
 
               <div class="search-filters">
                 <label class="search-field">
@@ -414,10 +426,7 @@
 
           <section class="home" data-view="favorites" aria-labelledby="favorites-title" hidden>
             <div class="home__heading">
-              <div>
-                <h2 class="home__title" id="favorites-title">Favoritos</h2>
-                <p class="home__subtitle">Tus álbumes y canciones guardados.</p>
-              </div>
+              <div></div>
 
               <div class="search-filters">
                 <label class="search-field">
@@ -489,12 +498,7 @@
             <div class="album-grid" data-favorites-grid></div>
           </section>
 
-          <section class="home" data-view="player" aria-labelledby="player-title" hidden>
-            <div class="home__heading">
-              <div>
-                <h2 class="home__title" id="player-title">Reproductor</h2>
-              </div>
-            </div>
+          <section class="home" data-view="player" aria-label="Reproductor" hidden>
 
             <div class="player-layout">
               <div class="deck ambient-blur" data-deck>
@@ -657,6 +661,48 @@
                         <rect x="14" y="5" width="4" height="14" rx="1" />
                       </svg>
                     </button>
+                     <button
+                       class="deck__button"
+                       type="button"
+                       data-deck-lyrics
+                       aria-label="Ver letra de la canción"
+                     >
+                       <svg
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.75"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true"
+                         focusable="false"
+                       >
+                         <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+                       </svg>
+                     </button>
+                    <button
+                      class="deck__button"
+                      type="button"
+                      data-deck-share
+                      aria-label="Compartir canción"
+                      disabled
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+                      </svg>
+                    </button>
                     <button
                       class="deck__button"
                       type="button"
@@ -763,6 +809,7 @@
                           <p class="game__answer-album" data-game-answer-album></p>
                         </div>
                       </div>
+                      <div class="game__deck" data-game-deck></div>
                     </div>
                   </div>
                 </div>
@@ -912,6 +959,29 @@
                 focusable="false"
               >
                 <path d="M5 6v12l7-6-7-6Zm8 0v12l7-6-7-6Z" />
+              </svg>
+            </button>
+            <button
+              class="player__button"
+              type="button"
+              data-player-share
+              aria-label="Compartir canción"
+              disabled
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
               </svg>
             </button>
             <button
@@ -1469,6 +1539,35 @@
         <button class="game__button game__button--primary" type="button" data-game-confirm-accept>
           Comenzar
         </button>
+      </div>
+    </dialog>
+
+    <dialog class="lyrics-dialog" id="lyrics-dialog">
+      <div class="lyrics-dialog__header">
+        <div>
+          <p class="lyrics-dialog__subtitle" data-lyrics-subtitle></p>
+        </div>
+        <button
+          class="lyrics-dialog__close"
+          type="button"
+          data-lyrics-close
+          aria-label="Cerrar letra"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="lyrics-dialog__content" data-lyrics-content>
+        <p role="status">Selecciona una canción.</p>
       </div>
     </dialog>
 

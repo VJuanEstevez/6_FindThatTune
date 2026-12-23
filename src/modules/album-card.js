@@ -1,6 +1,7 @@
 import { getItemId, isFavorite, toggleFavorite } from "./favorites.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
+import { createShareButton } from "./share.js";
 
 const create = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -104,7 +105,12 @@ export const createTile = (item, queue = [item]) => {
   const tile = create("article", "album-tile");
   const body = create("div", "album-tile__body");
   body.append(create("h3", "album-tile__title", item.title), createArtistButton(item));
-  tile.append(createCover(item, "tile"), body, createFavoriteButton(item));
+  tile.append(
+    createCover(item, "tile"),
+    body,
+    createShareButton(item),
+    createFavoriteButton(item)
+  );
   attachPlay(tile, item, queue);
   return tile;
 };
@@ -117,6 +123,7 @@ export const createRow = (item, queue = [item]) => {
     createCover(item, "row"),
     info,
     create("span", "track-row__genre", item.genre),
+    createShareButton(item),
     createFavoriteButton(item)
   );
   attachPlay(row, item, queue);

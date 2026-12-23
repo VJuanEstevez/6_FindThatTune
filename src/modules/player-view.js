@@ -11,6 +11,7 @@ import {
 import { openArtist } from "./artist-modal.js";
 import { refreshMarquee, setMarqueeText } from "./marquee.js";
 import { isFavorite, subscribeFavorites, toggleFavorite } from "./favorites.js";
+import { shareItem } from "./share.js";
 
 const deck = document.querySelector("[data-deck]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,6 +27,12 @@ const deckTitle = document.querySelector("[data-deck-title]");
 const deckArtist = document.querySelector("[data-deck-artist]");
 const deckFavorite = document.querySelector("[data-deck-favorite]");
 const toggleButton = document.querySelector("[data-deck-toggle]");
+const lyricsButton = document.querySelector("[data-deck-lyrics]");
+const deckShare = document.querySelector("[data-deck-share]");
+const lyricsDialog = document.querySelector("#lyrics-dialog");
+const lyricsClose = document.querySelector("[data-lyrics-close]");
+const lyricsContent = document.querySelector("[data-lyrics-content]");
+const lyricsSubtitle = document.querySelector("[data-lyrics-subtitle]");
 const typeInputs = document.querySelectorAll('input[name="player-type"]');
 const upNextList = document.querySelector("[data-up-next]");
 
@@ -128,6 +135,13 @@ const render = () => {
   deck.style.setProperty("--ambient-image", `url("${track?.artwork ?? PLACEHOLDER}")`);
   deck.classList.toggle("is-playing", playing);
   toggleButton.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+  if (deckShare) {
+    deckShare.disabled = !track;
+    deckShare.setAttribute(
+      "aria-label",
+      track ? `Compartir ${track.title} de ${track.artist}` : "Compartir canción"
+    );
+  }
   syncFavoriteButton();
   renderUpNext();
 };
@@ -211,9 +225,66 @@ export const initPlayerView = () => {
     }
   });
 
+  const openLyrics = async () => {
+    const track = getCurrentTrack();
+    if (!track || !lyricsDialog) {
+      return;
+    }
+    lyricsDialog.showModal();
+    if (lyricsSubtitle) {
+      lyricsSubtitle.textContent = `${track.title} — ${track.artist}`;
+    }
+    if (lyricsContent) {
+      lyricsContent.innerHTML = '<p role="status">Cargando letra...</p>';
+    }
+    try {
+      const response = await fetch(
+        `https://api.lyrics.ovh/v1/${encodeURIComponent(track.artist)}/${encodeURIComponent(track.title)}`
+      );
+      if (!response.ok) {
+        throw new Error("Sin letra");
+      }
+      const data = await response.json();
+      const text = (data?.lyrics ?? "").trim();
+      if (!text) {
+        throw new Error("Sin letra");
+      }
+      if (lyricsContent) {
+        const pre = document.createElement("pre");
+        pre.className = "lyrics-dialog__text";
+        pre.textContent = text;
+        lyricsContent.replaceChildren(pre);
+      }
+    } catch {
+      if (lyricsContent) {
+        lyricsContent.innerHTML = '<p role="status">Letra no disponible.</p>';
+      }
+    }
+  };
+
+  if (lyricsButton) {
+    lyricsButton.addEventListener("click", openLyrics);
+  }
+  if (lyricsClose) {
+    lyricsClose.addEventListener("click", () => lyricsDialog?.close());
+  }
+  if (lyricsDialog) {
+    lyricsDialog.addEventListener("click", (event) => {
+      if (event.target === lyricsDialog) {
+        lyricsDialog.close();
+      }
+    });
+  }
+
   subscribeFavorites(syncFavoriteButton);
 
   toggleButton.addEventListener("click", togglePlayback);
+  deckShare?.addEventListener("click", () => {
+    const track = getCurrentTrack();
+    if (track) {
+      shareItem(track);
+    }
+  });
   document.querySelector("[data-deck-prev]").addEventListener("click", () => skipTrack(-1));
   document.querySelector("[data-deck-next]").addEventListener("click", () => skipTrack(1));
 

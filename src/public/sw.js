@@ -1,5 +1,5 @@
 /* Find that song: service worker sin dependencias. */
-const CACHE_NAME = "find-that-song-v1";
+const CACHE_NAME = "find-that-song-v3";
 const CACHE_PREFIX = "find-that-song-";
 
 const SHELL_URLS = [
