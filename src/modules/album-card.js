@@ -2,6 +2,7 @@ import { getItemId, isFavorite, toggleFavorite } from "./favorites.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
 import { createShareButton } from "./share.js";
+import { setMarqueeText } from "./marquee.js";
 
 const create = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -37,8 +38,15 @@ const createCover = (item, variant) => {
   return frame;
 };
 
+const createMarqueeHeading = (className, text) => {
+  const element = create("h3", `${className} marquee marquee--on-hover`);
+  setMarqueeText(element, text);
+  return element;
+};
+
 const createArtistButton = (item) => {
-  const button = create("button", "artist-link", item.artist);
+  const button = create("button", "artist-link marquee marquee--on-hover");
+  setMarqueeText(button, item.artist);
   button.type = "button";
   button.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -104,7 +112,7 @@ export const syncFavoriteButtons = (root = document) => {
 export const createTile = (item, queue = [item]) => {
   const tile = create("article", "album-tile");
   const body = create("div", "album-tile__body");
-  body.append(create("h3", "album-tile__title", item.title), createArtistButton(item));
+  body.append(createMarqueeHeading("album-tile__title", item.title), createArtistButton(item));
   tile.append(
     createCover(item, "tile"),
     body,
@@ -118,7 +126,7 @@ export const createTile = (item, queue = [item]) => {
 export const createRow = (item, queue = [item]) => {
   const row = create("li", "track-row");
   const info = create("div", "track-row__info");
-  info.append(create("h3", "track-row__title", item.title), createArtistButton(item));
+  info.append(createMarqueeHeading("track-row__title", item.title), createArtistButton(item));
   row.append(
     createCover(item, "row"),
     info,

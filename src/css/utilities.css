@@ -16,6 +16,30 @@
   animation: marquee-scroll 9s ease-in-out infinite alternate;
 }
 
+/* Variante en reposo: solo se desplaza al pasar el raton o enfocar */
+.marquee--on-hover {
+  max-width: 100%;
+}
+
+button.marquee--on-hover {
+  display: block;
+}
+
+.marquee--on-hover.has-overflow .marquee__text {
+  animation: none;
+}
+
+.marquee--on-hover.has-overflow:hover .marquee__text,
+.marquee--on-hover.has-overflow:focus-within .marquee__text,
+.album-tile:hover .marquee--on-hover.has-overflow .marquee__text,
+.track-row:hover .marquee--on-hover.has-overflow .marquee__text,
+.album-card:hover .marquee--on-hover.has-overflow .marquee__text,
+.album-tile:focus-within .marquee--on-hover.has-overflow .marquee__text,
+.track-row:focus-within .marquee--on-hover.has-overflow .marquee__text,
+.album-card:focus-within .marquee--on-hover.has-overflow .marquee__text {
+  animation: marquee-scroll 9s ease-in-out infinite alternate;
+}
+
 @keyframes marquee-scroll {
   0%,
   12% {

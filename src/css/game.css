@@ -204,6 +204,17 @@
     }
   }
 
+  &--next {
+    border-color: #22c55e;
+    background-color: #22c55e;
+    color: #052e16;
+
+    &:hover:not(:disabled) {
+      color: #052e16;
+      filter: brightness(1.08);
+    }
+  }
+
   svg {
     width: var(--icon-sm);
     height: var(--icon-sm);

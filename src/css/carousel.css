@@ -1,0 +1,83 @@
+/* Carrusel 3D de portadas de album */
+.album-grid.album-grid--carousel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.album-grid.album-grid--carousel > .album-carousel {
+  grid-column: 1 / -1;
+}
+
+.album-carousel {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.album-carousel__viewport {
+  overflow: hidden;
+  padding-block: var(--space-4);
+}
+
+.album-carousel__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: max-content;
+  transition: transform 400ms ease;
+  will-change: transform;
+}
+
+.album-carousel__card {
+  flex: 0 0 min(18rem, 70vw);
+  transition:
+    transform 400ms ease,
+    opacity 400ms ease,
+    filter 400ms ease,
+    box-shadow 400ms ease;
+  cursor: pointer;
+}
+
+.album-carousel__card.is-active,
+.album-carousel__card:focus-visible {
+  filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.5));
+  box-shadow:
+    0 0 3.5rem color-mix(in srgb, var(--color-accent) 55%, transparent),
+    0 1.5rem 3rem rgb(0 0 0 / 0.45),
+    0 0 0 2px var(--color-accent);
+}
+
+.album-carousel__controls {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-2);
+  pointer-events: none;
+}
+
+.album-carousel__controls > .album-carousel__button {
+  pointer-events: auto;
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+}
+
+.album-carousel__button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.album-carousel__button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

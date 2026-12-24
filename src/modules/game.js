@@ -15,7 +15,7 @@ const round = document.querySelector("[data-game-round]");
 const result = document.querySelector("[data-game-result]");
 const gameDeckContainer = document.querySelector("[data-game-deck]");
 const statusText = document.querySelector("[data-game-status]");
-const progress = document.querySelector("[data-game-progress]");
+
 const optionsContainer = document.querySelector("[data-game-options]");
 const message = document.querySelector("[data-game-message]");
 const cover = document.querySelector("[data-game-cover]");
@@ -178,7 +178,6 @@ const clearTimer = () => {
 const stopAudio = () => {
   clearTimer();
   audio.pause();
-  progress.value = "0";
 };
 
 const moveDeckToGame = () => {
@@ -220,11 +219,8 @@ const playFragment = () => {
 
   const duration = Number(durationSelect.value);
   let played = 0;
-  progress.value = "0";
-
   timerId = setInterval(() => {
     played += 0.1;
-    progress.value = String(Math.min(100, Math.round((played / duration) * 100)));
     if (played >= duration) {
       clearTimer();
       audio.pause();
@@ -307,13 +303,14 @@ const handleAnswer = (option, button) => {
   feedback.hidden = false;
   if (roundActionButton) {
     roundActionButton.textContent = "Siguiente ronda";
+    roundActionButton.classList.remove("game__button--primary");
+    roundActionButton.classList.add("game__button--next");
     roundActionButton.hidden = false;
     roundActionButton.onclick = () => startRound();
   }
   feedback.classList.toggle("is-correct", correct);
   feedback.classList.toggle("is-wrong", !correct);
 
-  progress.value = "100";
   playTrack(current, [current]);
   moveDeckToGame();
 };
@@ -429,6 +426,8 @@ const startRound = async (reset = false) => {
     playFragment();
     if (roundActionButton) {
       roundActionButton.textContent = "Repetir fragmento";
+      roundActionButton.classList.add("game__button--primary");
+      roundActionButton.classList.remove("game__button--next");
       roundActionButton.hidden = false;
       roundActionButton.onclick = playFragment;
     }
@@ -506,7 +505,20 @@ export const initGame = () => {
     startRound(true);
   });
 
+  artistInput?.addEventListener("input", () => {
+    artistInput.setCustomValidity("");
+  });
+
   startButton.addEventListener("click", () => {
+    if (modeSelect.value === "artist") {
+      const artist = artistInput.value.trim();
+      if (!artist || artist.length < 2) {
+        artistInput.setCustomValidity("Escribe el nombre de un artista (mínimo 2 caracteres).");
+        artistInput.reportValidity();
+        return;
+      }
+      artistInput.setCustomValidity("");
+    }
     settingsDialog?.close();
     startRound(true);
   });

@@ -10,6 +10,7 @@ import {
   searchCatalog,
 } from "./albums.js";
 import { createTile, createRow, syncFavoriteButtons } from "./album-card.js";
+import { renderCarousel } from "./album-carousel.js";
 import { subscribeFavorites } from "./favorites.js";
 import { addGenres, fillGenreSelect, subscribeGenres } from "./genres.js";
 
@@ -137,6 +138,18 @@ const renderPage = () => {
   const items = filteredItems();
   if (items.length === 0) {
     showStatus("No hay resultados para estos filtros.");
+    return;
+  }
+
+  if (state.mode === "carousel") {
+    pagination.hidden = true;
+    renderCarousel(grid, items, (item, queue) => createTile(item, queue), {
+      initialIndex: (currentPage - 1) * PAGE_SIZE,
+      onActiveChange: (index) => {
+        currentPage = Math.floor(index / PAGE_SIZE) + 1;
+      },
+    });
+    syncFavoriteButtons(grid);
     return;
   }
 
@@ -289,6 +302,7 @@ export const initSearchView = () => {
       }
       state.mode = input.value;
       grid.classList.toggle("album-grid--list", state.mode === "list");
+      grid.classList.toggle("album-grid--carousel", state.mode === "carousel");
       renderPage();
     });
   });

@@ -41,6 +41,13 @@
   height: 3.5rem;
   border-radius: 50%;
   object-fit: cover;
+  background:
+    radial-gradient(
+      circle,
+      var(--color-surface-raised) 0 6%,
+      var(--color-accent) 6% 26%,
+      var(--color-surface-raised) 26% 100%
+    );
   background-color: var(--color-surface-raised);
   box-shadow: var(--shadow-artwork);
 }

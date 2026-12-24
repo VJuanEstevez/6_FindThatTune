@@ -77,22 +77,22 @@
   width: 80%;
   max-width: 80%;
   justify-self: center;
-  padding: var(--space-3);
-  gap: var(--space-3);
+  padding: var(--space-2);
+  gap: var(--space-2);
   margin-inline: auto;
 }
 
 .game__deck .deck__stage {
-  min-height: 14rem;
+  min-height: 9rem;
 }
 
 .game__deck .vinyl,
 .game__deck .album-poster {
-  width: min(100%, calc(15.3rem * 0.95));
+  width: min(100%, calc(15.3rem * 0.75));
 }
 
 .game__deck .cassette {
-  width: min(100%, calc(23.88rem * 0.9));
+  width: min(100%, calc(23.88rem * 0.7));
 }
 
 .game__deck .deck__button {

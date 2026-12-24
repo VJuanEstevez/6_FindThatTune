@@ -1,4 +1,5 @@
 import { createTile, createRow } from "./album-card.js";
+import { renderCarousel } from "./album-carousel.js";
 import { getFavorites, subscribeFavorites } from "./favorites.js";
 import { canonicalizeGenre, isExcludedGenre } from "./genres.js";
 import { shareFavorites } from "./share.js";
@@ -92,6 +93,11 @@ const render = () => {
     return;
   }
 
+  if (state.mode === "carousel") {
+    renderCarousel(grid, items, (item, queue) => createTile(item, queue));
+    return;
+  }
+
   if (state.mode === "list") {
     const list = create("ul", "track-list");
     list.append(...items.map((item) => createRow(item, items)));
@@ -124,6 +130,7 @@ export const initFavoritesView = () => {
       }
       state.mode = input.value;
       grid.classList.toggle("album-grid--list", state.mode === "list");
+      grid.classList.toggle("album-grid--carousel", state.mode === "carousel");
       render();
     });
   });

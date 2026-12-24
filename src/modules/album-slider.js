@@ -2,6 +2,7 @@ import { fetchTrendingArtists } from "./albums.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
 import { createShareButton } from "./share.js";
+import { setMarqueeText } from "./marquee.js";
 
 const AUTOPLAY_DELAY = 5500;
 
@@ -54,7 +55,8 @@ const createSlide = (album, index, queue) => {
   coverImage.decoding = "async";
   cover.append(coverImage);
 
-  const artistButton = create("button", "artist-link", album.artist);
+  const artistButton = create("button", "artist-link marquee marquee--on-hover");
+  setMarqueeText(artistButton, album.artist);
   artistButton.type = "button";
   artistButton.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -62,7 +64,9 @@ const createSlide = (album, index, queue) => {
   });
 
   const body = create("div", "album-card__body");
-  body.append(create("h3", "album-card__title", album.title), artistButton);
+  const slideTitle = create("h3", "album-card__title marquee marquee--on-hover");
+  setMarqueeText(slideTitle, album.title);
+  body.append(slideTitle, artistButton);
 
   const meta = create("dl", "album-card__meta");
   const genre = document.createElement("div");
