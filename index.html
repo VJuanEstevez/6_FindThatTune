@@ -29,8 +29,8 @@
         // Sin acceso a localStorage se mantiene el tema por defecto.
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-CElhY9d0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cb8att_p.css">
+    <script type="module" crossorigin src="./assets/index-BbOUCuHU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BldaHdS9.css">
   </head>
 
   <body>
@@ -411,6 +411,23 @@
                       <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
                     </svg>
                   </label>
+                  <label class="view-switch__option">
+                    <input class="visually-hidden" type="radio" name="view-mode" value="carousel" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="2" y="7" width="6" height="10" rx="1" />
+                      <rect x="9" y="5" width="6" height="14" rx="1" />
+                      <rect x="16" y="7" width="6" height="10" rx="1" />
+                    </svg>
+                  </label>
                 </fieldset>
               </div>
             </div>
@@ -491,6 +508,28 @@
                       <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none" />
                       <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none" />
                       <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </label>
+                  <label class="view-switch__option">
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name="favorites-view-mode"
+                      value="carousel"
+                    />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="2" y="7" width="6" height="10" rx="1" />
+                      <rect x="9" y="5" width="6" height="14" rx="1" />
+                      <rect x="16" y="7" width="6" height="10" rx="1" />
                     </svg>
                   </label>
                 </fieldset>
@@ -833,18 +872,17 @@
 
                 <div class="game__round" data-game-round hidden>
                   <div class="game__round-head">
-                    <p class="game__round-number" data-game-round-number hidden>Ronda 1 de 10</p>
                     <h3 class="game__question">¿Qué canción suena?</h3>
-                    <progress
-                      class="game__progress"
-                      data-game-progress
-                      max="100"
-                      value="0"
-                    ></progress>
+                    <p class="game__round-number" data-game-round-number hidden>Ronda 1 de 10</p>
                   </div>
 
                   <div class="game__play-area">
-                    <div class="game__options" data-game-options></div>
+                    <div class="game__options-wrap">
+                      <div class="game__options" data-game-options></div>
+                      <button class="game__button game__button--primary" type="button" data-game-round-action hidden>
+                        Repetir fragmento
+                      </button>
+                    </div>
                     <div class="game__result" data-game-result hidden>
                       <div class="game__answer">
                         <img class="game__cover" data-game-cover alt="" width="150" height="150" />
@@ -857,9 +895,6 @@
                       <div class="game__deck" data-game-deck></div>
                     </div>
                   </div>
-                  <button class="game__button game__button--primary" type="button" data-game-round-action hidden>
-                    Repetir fragmento
-                  </button>
 
 
                 </div>
@@ -901,7 +936,7 @@
             alt=""
             width="56"
             height="56"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231d1d2b'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23a78bfa'/%3E%3Ccircle cx='12' cy='12' r='1' fill='%231d1d2b'/%3E%3C/svg%3E"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E"
           />
           <div class="player__info">
             <p class="player__title marquee" data-player-title>Selecciona una canción</p>
