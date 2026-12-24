@@ -1,0 +1,120 @@
+/* =========================================================
+   Reproductor inferior
+   ========================================================= */
+.is-playable {
+  cursor: pointer;
+}
+
+.player {
+  position: fixed;
+  bottom: var(--space-4);
+  left: var(--size-drawer);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 12rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(64rem, calc(100% - var(--size-drawer) - var(--space-5) * 2));
+  min-height: 4.5rem;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 0 0 1px var(--color-accent-soft),
+    var(--shadow-dialog);
+  transition: box-shadow var(--transition);
+
+  &.is-playing {
+    box-shadow:
+      0 0 0 2px var(--color-accent-soft),
+      0 0 1.5rem var(--color-accent-glow),
+      var(--shadow-dialog);
+  }
+}
+
+.player__cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-artwork);
+}
+
+.player.is-playing .player__cover {
+  animation: disc-spin 4s linear infinite;
+}
+
+.player__info {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.player__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player__artist {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.player__progress {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.player__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.player__queue {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  right: var(--space-4);
+  width: min(20rem, calc(100vw - 2rem));
+  padding: var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-dialog);
+}
+
+body[data-view="game"] .player {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+

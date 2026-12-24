@@ -1,5 +1,5 @@
 import "@fontsource-variable/inter";
-import "./styles.css";
+import "./css/main.css";
 import { initNavigation } from "./modules/navigation.js";
 import { initSearch } from "./modules/search.js";
 import { initTheme } from "./modules/theme.js";

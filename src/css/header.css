@@ -1,0 +1,210 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: var(--size-drawer);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: var(--size-header);
+  padding-inline: var(--space-5);
+  background-color: var(--color-header);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header__menu {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-right: var(--space-2);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+
+  svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+}
+
+.header__logo {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-right: var(--space-2);
+  border-radius: var(--radius-sm);
+
+  overflow: hidden;
+}
+
+.header__logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.header__search {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghost-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-form .ghost-field {
+  flex: 1;
+}
+
+.ghost-field__shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.ghost-field:focus-within .ghost-field__shadow {
+  opacity: 1;
+}
+
+.ghost-field__typed {
+  color: transparent;
+}
+
+.ghost-field__hint {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-form__icon {
+  position: absolute;
+  left: var(--space-3);
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-form__input {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 var(--space-4) 0 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-accent);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+}
+
+.search-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: var(--space-2);
+  min-width: 7rem;
+  height: var(--control-height);
+  margin-left: var(--space-2);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter var(--transition);
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.search-form__submit-icon {
+  display: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.search-form__voice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-left: var(--space-2);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+
+  svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &.is-listening {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+.main {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+

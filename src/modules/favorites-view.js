@@ -1,11 +1,13 @@
 import { createTile, createRow } from "./album-card.js";
 import { getFavorites, subscribeFavorites } from "./favorites.js";
-import { fillGenreSelect, subscribeGenres } from "./genres.js";
+import { canonicalizeGenre, isExcludedGenre } from "./genres.js";
+import { shareFavorites } from "./share.js";
 
 const grid = document.querySelector("[data-favorites-grid]");
 const genreSelect = document.querySelector("[data-favorites-genre]");
 const typeSelect = document.querySelector("[data-favorites-type]");
 const viewInputs = document.querySelectorAll('input[name="favorites-view-mode"]');
+const shareButton = document.querySelector("[data-favorites-share]");
 
 const state = { genre: "all", type: "albums", mode: "cards" };
 
@@ -33,15 +35,52 @@ const filteredItems = () => {
   if (state.genre === "all") {
     return items;
   }
-  return items.filter((item) => item.genre === state.genre);
+  return items.filter((item) => canonicalizeGenre(item.genre) === state.genre);
 };
 
 const populateGenres = () => {
-  state.genre = fillGenreSelect(genreSelect, state.genre);
+  const genres = [
+    ...new Set(
+      itemsByType()
+        .map((item) => canonicalizeGenre(item.genre))
+        .filter(Boolean)
+        .filter((genre) => !isExcludedGenre(genre))
+    ),
+  ].sort((a, b) => a.localeCompare(b, "es"));
+
+  const allOption = create("option", "", "Todos los géneros");
+  allOption.value = "all";
+  const group = create("optgroup");
+  group.label = "Géneros";
+  group.append(allOption);
+  genres.forEach((genre) => {
+    const option = create("option", "", genre);
+    option.value = genre;
+    group.append(option);
+  });
+  genreSelect.replaceChildren(group);
+
+  state.genre = genres.includes(state.genre) ? state.genre : "all";
+  genreSelect.value = state.genre;
+};
+
+const syncShareButton = () => {
+  if (!shareButton) {
+    return;
+  }
+  const count = getFavorites().length;
+  shareButton.disabled = count === 0;
+  shareButton.setAttribute(
+    "aria-label",
+    count === 1
+      ? "Compartir lista de favoritos (1 elemento)"
+      : `Compartir lista de favoritos (${count} elementos)`
+  );
 };
 
 const render = () => {
   populateGenres();
+  syncShareButton();
 
   const items = filteredItems();
   if (items.length === 0) {
@@ -89,7 +128,8 @@ export const initFavoritesView = () => {
     });
   });
 
+  shareButton?.addEventListener("click", () => shareFavorites(getFavorites()));
+
   subscribeFavorites(render);
-  subscribeGenres(populateGenres);
   render();
 };

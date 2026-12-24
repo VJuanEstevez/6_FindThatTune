@@ -1,0 +1,107 @@
+.lyrics-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  padding: var(--space-4);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+
+  &::backdrop {
+    background-color: rgb(4 4 10 / 0.7);
+    backdrop-filter: blur(0.25rem);
+  }
+}
+
+.lyrics-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.lyrics-dialog__subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-top: var(--space-1);
+}
+
+.lyrics-dialog__close {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+}
+
+.lyrics-dialog__content {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.lyrics-dialog__text {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.game__deck {
+  width: 100%;
+}
+
+.game__deck .deck {
+  width: 80%;
+  max-width: 80%;
+  justify-self: center;
+  padding: var(--space-3);
+  gap: var(--space-3);
+  margin-inline: auto;
+}
+
+.game__deck .deck__stage {
+  min-height: 14rem;
+}
+
+.game__deck .vinyl,
+.game__deck .album-poster {
+  width: min(100%, calc(15.3rem * 0.95));
+}
+
+.game__deck .cassette {
+  width: min(100%, calc(23.88rem * 0.9));
+}
+
+.game__deck .deck__button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.game__deck .deck__button svg {
+  width: 1rem;
+  height: 1rem;
+}
+

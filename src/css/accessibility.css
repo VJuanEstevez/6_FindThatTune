@@ -1,0 +1,24 @@
+/* =========================================================
+   Preferencia de movimiento reducido
+   ========================================================= */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(deck-stage),
+  ::view-transition-new(deck-stage) {
+    animation-duration: 0.01ms !important;
+  }
+}

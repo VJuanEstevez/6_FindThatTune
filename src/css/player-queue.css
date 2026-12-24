@@ -1,0 +1,115 @@
+.player__queue-title {
+  margin-bottom: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.player__queue-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.player__queue-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-raised);
+    color: var(--color-accent);
+  }
+}
+
+.player__queue-item > span:first-child {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.player__queue-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player__queue-list li.is-past .player__queue-item {
+  opacity: 0.65;
+}
+
+.player__queue-empty {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.player__button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &--main {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+
+    &:hover {
+      color: var(--color-bg);
+      filter: brightness(1.08);
+    }
+  }
+}
+
+.player__icon-pause,
+.player.is-playing .player__icon-play,
+.deck.is-playing .player__icon-play {
+  display: none;
+}
+
+.player.is-playing .player__icon-pause,
+.deck.is-playing .player__icon-pause {
+  display: block;
+}
+

@@ -1,0 +1,213 @@
+.vinyl {
+  position: relative;
+  width: min(100%, calc(15.3rem * 1.2));
+  aspect-ratio: 1;
+}
+
+.vinyl__disc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    #0a0a0a 0 2px,
+    #171717 2px 4px,
+    #0a0a0a 4px 6px
+  );
+  box-shadow:
+    0 1rem 2rem rgb(0 0 0 / 0.5),
+    inset 0 0 0 2px #242430;
+}
+
+.vinyl__label {
+  width: 38%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-artwork);
+}
+
+.vinyl__hole {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.5);
+}
+
+.vinyl__tonearm {
+  position: absolute;
+  top: 4%;
+  right: -4%;
+  width: 38%;
+  height: 48%;
+  transform: rotate(28deg);
+  transform-origin: top right;
+}
+
+.vinyl__tonearm-base {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 0.25rem var(--color-surface-raised);
+}
+
+.vinyl__tonearm-rod {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 0.3rem;
+  height: 85.5%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-muted);
+  transform: rotate(16deg);
+  transform-origin: top;
+}
+
+.deck.is-playing .vinyl__disc {
+  animation: disc-spin 4.4s linear infinite;
+}
+
+.cassette {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--space-2);
+  width: min(100%, 23.88rem);
+  aspect-ratio: 1.6;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, var(--color-surface-raised), var(--color-border));
+  box-shadow: var(--shadow-raised);
+}
+
+.cassette__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-soft);
+}
+
+.cassette__cover {
+  flex: none;
+  width: calc(3.5rem * 1.3);
+  height: calc(3.5rem * 1.3);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-artwork);
+}
+
+.cassette__details {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cassette__brand {
+  color: var(--color-accent);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.cassette__track {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cassette__artist {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cassette__window {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: #0c0c12;
+}
+
+.cassette__reel {
+  width: 3rem;
+  height: 3rem;
+  border: 0.45rem solid var(--color-surface-raised);
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--color-text-muted) 0deg 28deg,
+    transparent 28deg 60deg
+  );
+  box-shadow: inset 0 0 0 0.35rem #0c0c12;
+}
+
+.cassette__tape {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  right: 25%;
+  height: 0.25rem;
+  background-color: var(--color-text-muted);
+  transform: translateY(-50%);
+}
+
+.cassette__screw {
+  position: absolute;
+  bottom: var(--space-2);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.cassette__screw:nth-last-child(2) {
+  left: var(--space-3);
+}
+
+.cassette__screw:last-child {
+  right: var(--space-3);
+}
+
+.deck.is-playing .cassette__reel {
+  animation: disc-spin 2.5s linear infinite;
+}
+
+.album-poster {
+  width: min(100%, calc(15.3rem * 1.3));
+  aspect-ratio: 1;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-artwork);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+}
+

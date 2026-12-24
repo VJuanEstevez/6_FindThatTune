@@ -33,7 +33,7 @@ const lyricsDialog = document.querySelector("#lyrics-dialog");
 const lyricsClose = document.querySelector("[data-lyrics-close]");
 const lyricsContent = document.querySelector("[data-lyrics-content]");
 const lyricsSubtitle = document.querySelector("[data-lyrics-subtitle]");
-const typeInputs = document.querySelectorAll('input[name="player-type"]');
+const playerTabs = document.querySelectorAll("[data-player-tab]");
 const upNextList = document.querySelector("[data-up-next]");
 
 const PLACEHOLDER =
@@ -168,8 +168,10 @@ export const initPlayerView = () => {
       Object.entries(stages).forEach(([name, stage]) => {
         stage.hidden = name !== type;
       });
-      typeInputs.forEach((input) => {
-        input.checked = input.value === type;
+      playerTabs.forEach((tab) => {
+        const isSelected = tab.dataset.playerTab === type;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
       });
       activeType = type;
       refreshMarquee(cassetteTrack);
@@ -182,11 +184,34 @@ export const initPlayerView = () => {
     }
   };
 
-  typeInputs.forEach((input) => {
-    input.addEventListener("change", () => {
-      if (input.checked) {
-        setDeckType(input.value);
+  const tabs = [...playerTabs];
+
+  const activateTab = (tab, { focus = false } = {}) => {
+    setDeckType(tab.dataset.playerTab);
+    if (focus) {
+      tab.focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
       }
+      if (nextIndex === null) {
+        return;
+      }
+      event.preventDefault();
+      activateTab(tabs[nextIndex], { focus: true });
     });
   });
 

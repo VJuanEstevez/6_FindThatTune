@@ -1,0 +1,190 @@
+/* =========================================================
+   Paletas alternativas
+   ========================================================= */
+:root[data-theme="emerald"] {
+  color-scheme: dark;
+
+  --color-bg: #07120e;
+  --color-surface: #0f1f18;
+  --color-surface-raised: #172c23;
+  --color-border: #234036;
+  --color-text: #f0faf5;
+  --color-text-muted: #a3c4b4;
+  --color-accent: #34d399;
+  --color-accent-strong: #10b981;
+  --color-accent-soft: rgb(16 185 129 / 0.16);
+  --color-focus: #6ee7b7;
+  --color-drawer-start: #0d1d16;
+  --color-drawer-end: #08130f;
+  --color-header: rgb(7 18 14 / 0.85);
+  --color-border-hover: #2e5446;
+  --color-logo-contrast: #04251a;
+  --color-accent-glow: rgb(16 185 129 / 0.3);
+}
+
+:root[data-theme="ocean"] {
+  color-scheme: dark;
+
+  --color-bg: #080f1c;
+  --color-surface: #111c2e;
+  --color-surface-raised: #1a2a42;
+  --color-border: #2a3e5c;
+  --color-text: #f2f7ff;
+  --color-text-muted: #a6bbd6;
+  --color-accent: #60a5fa;
+  --color-accent-strong: #3b82f6;
+  --color-accent-soft: rgb(59 130 246 / 0.16);
+  --color-focus: #93c5fd;
+  --color-drawer-start: #101d31;
+  --color-drawer-end: #091326;
+  --color-header: rgb(8 15 28 / 0.85);
+  --color-border-hover: #3a5478;
+  --color-logo-contrast: #062344;
+  --color-accent-glow: rgb(59 130 246 / 0.3);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f5f5f9;
+  --color-surface: #fff;
+  --color-surface-raised: #efeff6;
+  --color-border: #d9d9e5;
+  --color-text: #1c1c28;
+  --color-text-muted: #5c5c72;
+  --color-accent: #6d28d9;
+  --color-accent-strong: #4c1d95;
+  --color-accent-soft: rgb(109 40 217 / 0.1);
+  --color-focus: #6d28d9;
+  --color-drawer-start: #fff;
+  --color-drawer-end: #f0f0f7;
+  --color-header: rgb(245 245 249 / 0.85);
+  --color-border-hover: #c2c2d3;
+  --color-logo-contrast: #fff;
+  --color-accent-glow: rgb(109 40 217 / 0.25);
+  --glass-bg: color-mix(in srgb, var(--color-surface) 68%, transparent);
+  --glass-border: color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+:root[data-theme="amber"] {
+  color-scheme: dark;
+
+  --color-bg: #120d07;
+  --color-surface: #1d150c;
+  --color-surface-raised: #2a1f12;
+  --color-border: #43321e;
+  --color-text: #fdf6e9;
+  --color-text-muted: #c6ac86;
+  --color-accent: #fbbf24;
+  --color-accent-strong: #f59e0b;
+  --color-accent-soft: rgb(245 158 11 / 0.16);
+  --color-focus: #fcd34d;
+  --color-drawer-start: #1a1209;
+  --color-drawer-end: #100b06;
+  --color-header: rgb(18 13 7 / 0.85);
+  --color-border-hover: #5c4529;
+  --color-logo-contrast: #2a1800;
+  --color-accent-glow: rgb(245 158 11 / 0.3);
+}
+
+:root[data-theme="rose"] {
+  color-scheme: dark;
+
+  --color-bg: #140810;
+  --color-surface: #1f0f1b;
+  --color-surface-raised: #2c1627;
+  --color-border: #49203a;
+  --color-text: #fff2fa;
+  --color-text-muted: #d1a4c1;
+  --color-accent: #f472b6;
+  --color-accent-strong: #ec4899;
+  --color-accent-soft: rgb(236 72 153 / 0.16);
+  --color-focus: #f9a8d4;
+  --color-drawer-start: #1c0d17;
+  --color-drawer-end: #110710;
+  --color-header: rgb(20 8 16 / 0.85);
+  --color-border-hover: #65304f;
+  --color-logo-contrast: #33051e;
+  --color-accent-glow: rgb(236 72 153 / 0.3);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  --color-bg: #04060d;
+  --color-surface: #0a0e18;
+  --color-surface-raised: #121a2a;
+  --color-border: #1e2a40;
+  --color-text: #eef3ff;
+  --color-text-muted: #92a2bf;
+  --color-accent: #818cf8;
+  --color-accent-strong: #6366f1;
+  --color-accent-soft: rgb(99 102 241 / 0.16);
+  --color-focus: #a5b4fc;
+  --color-drawer-start: #080d17;
+  --color-drawer-end: #04060d;
+  --color-header: rgb(4 6 13 / 0.85);
+  --color-border-hover: #2b3c5a;
+  --color-logo-contrast: #0b0a2e;
+  --color-accent-glow: rgb(99 102 241 / 0.3);
+}
+
+:root[data-theme="mono"] {
+  color-scheme: dark;
+
+  --color-bg: #080808;
+  --color-surface: #121212;
+  --color-surface-raised: #1e1e1e;
+  --color-border: #333;
+  --color-text: #fafafa;
+  --color-text-muted: #b8b8b8;
+  --color-accent: #e4e4e7;
+  --color-accent-strong: #a1a1aa;
+  --color-accent-soft: rgb(255 255 255 / 0.12);
+  --color-focus: #fff;
+  --color-drawer-start: #131313;
+  --color-drawer-end: #080808;
+  --color-header: rgb(8 8 8 / 0.85);
+  --color-border-hover: #4d4d4d;
+  --color-logo-contrast: #101010;
+  --color-accent-glow: rgb(255 255 255 / 0.16);
+}
+
+/* =========================================================
+   Logo recoloreado según el tema
+   ========================================================= */
+:root[data-theme="emerald"] .drawer__logo-image,
+:root[data-theme="emerald"] .header__logo-image {
+  filter: hue-rotate(-130deg);
+}
+
+:root[data-theme="ocean"] .drawer__logo-image,
+:root[data-theme="ocean"] .header__logo-image {
+  filter: hue-rotate(-70deg) saturate(1.05);
+}
+
+:root[data-theme="light"] .drawer__logo-image,
+:root[data-theme="light"] .header__logo-image {
+  filter: hue-rotate(-30deg) saturate(1.1) brightness(0.92);
+}
+
+:root[data-theme="amber"] .drawer__logo-image,
+:root[data-theme="amber"] .header__logo-image {
+  filter: hue-rotate(107deg) saturate(1.2);
+}
+
+:root[data-theme="rose"] .drawer__logo-image,
+:root[data-theme="rose"] .header__logo-image {
+  filter: hue-rotate(40deg);
+}
+
+:root[data-theme="night"] .drawer__logo-image,
+:root[data-theme="night"] .header__logo-image {
+  filter: hue-rotate(-50deg);
+}
+
+:root[data-theme="mono"] .drawer__logo-image,
+:root[data-theme="mono"] .header__logo-image {
+  filter: grayscale(1) contrast(1.05);
+}
+

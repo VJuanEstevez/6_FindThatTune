@@ -1,3 +1,5 @@
+import { showFavoriteAddedPopover } from "./favorite-popover.js";
+
 const STORAGE_KEY = "find-that-song-favorites";
 
 let favorites = [];
@@ -32,7 +34,8 @@ export const isFavorite = (item) => favorites.some((saved) => getItemId(saved) =
 
 export const toggleFavorite = (item) => {
   const id = getItemId(item);
-  if (isFavorite(item)) {
+  const wasFavorite = isFavorite(item);
+  if (wasFavorite) {
     favorites = favorites.filter((saved) => getItemId(saved) !== id);
   } else {
     favorites = [...favorites, item];
@@ -40,6 +43,9 @@ export const toggleFavorite = (item) => {
 
   saveFavorites();
   notify();
+  if (!wasFavorite) {
+    showFavoriteAddedPopover(item);
+  }
 };
 
 export const subscribeFavorites = (listener) => {

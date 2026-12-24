@@ -1,12 +1,12 @@
 import {
-  fetchAlbumChart,
-  fetchClassicAlbums,
-  fetchClassicSongs,
+  DECADES,
   fetchNewAlbums,
   fetchNewSongs,
-  fetchSongChart,
   fetchTrendingArtists,
   fetchTrendingSongArtists,
+  genreMatches,
+  getReleaseYear,
+  searchByGenre,
   searchCatalog,
 } from "./albums.js";
 import { createTile, createRow, syncFavoriteButtons } from "./album-card.js";
@@ -20,20 +20,14 @@ const pagination = document.querySelector("[data-album-pagination]");
 const genreSelect = document.querySelector("[data-genre-select]");
 const entitySelect = document.querySelector("[data-entity-select]");
 const decadeSelect = document.querySelector("[data-decade-select]");
-const decadeField = document.querySelector("[data-decade-field]");
 const viewInputs = document.querySelectorAll('input[name="view-mode"]');
 
-const LIST_OPTIONS = [
-  ["top", "Top"],
-  ["news", "Novedades"],
-  ["artists", "Artistas en tendencia"],
-  ["classics", "Clásicos por década"],
-];
+const LIST_OPTIONS = [["trending", "Tendencias"]];
 
 const state = {
-  selection: "list:artists",
+  selection: "list:trending",
   entity: "albums",
-  category: "artists",
+  category: "trending",
   decade: "all",
   genre: "all",
   mode: "cards",
@@ -75,10 +69,19 @@ const buildListingGroup = () => {
 };
 
 const filteredItems = () => {
-  if (state.genre === "all") {
-    return items;
-  }
-  return items.filter((item) => item.genre === state.genre);
+  const range = DECADES[state.decade];
+  return items.filter((item) => {
+    if (state.genre !== "all" && !genreMatches(state.genre, item.genre)) {
+      return false;
+    }
+    if (range) {
+      const year = getReleaseYear(item);
+      if (!year || year < range[0] || year > range[1]) {
+        return false;
+      }
+    }
+    return true;
+  });
 };
 
 const getPageCount = () => Math.ceil(filteredItems().length / PAGE_SIZE);
@@ -133,7 +136,7 @@ const showStatus = (message) => {
 const renderPage = () => {
   const items = filteredItems();
   if (items.length === 0) {
-    showStatus("No hay resultados para este género.");
+    showStatus("No hay resultados para estos filtros.");
     return;
   }
 
@@ -176,18 +179,32 @@ const showLoadError = () => {
   grid.replaceChildren(status);
 };
 
+const mergeTrending = async (fetchArtists, fetchNews) => {
+  const [artistsResult, newsResult] = await Promise.allSettled([fetchArtists(), fetchNews()]);
+  const artists = artistsResult.status === "fulfilled" ? artistsResult.value : [];
+  const news = newsResult.status === "fulfilled" ? newsResult.value : [];
+
+  if (artists.length === 0 && news.length === 0) {
+    throw new Error("Sin resultados");
+  }
+
+  const seen = new Set();
+  return [...artists, ...news].filter((item) => {
+    if (seen.has(item.id)) {
+      return false;
+    }
+    seen.add(item.id);
+    return true;
+  });
+};
+
 const LIST_FETCHERS = {
   albums: {
-    top: () => fetchAlbumChart(50),
-    news: () => fetchNewAlbums(100),
-    artists: () => fetchTrendingArtists(100),
-    classics: () => fetchClassicAlbums(state.decade, 100),
+    trending: () => mergeTrending(() => fetchTrendingArtists(100), () => fetchNewAlbums(100)),
   },
   songs: {
-    top: () => fetchSongChart(50),
-    news: () => fetchNewSongs(100),
-    artists: () => fetchTrendingSongArtists(100),
-    classics: () => fetchClassicSongs(state.decade, 100),
+    trending: () =>
+      mergeTrending(() => fetchTrendingSongArtists(100), () => fetchNewSongs(100)),
   },
 };
 
@@ -196,9 +213,10 @@ const loadResults = async () => {
   showStatus("Cargando discos...");
 
   try {
-    const catalog =
-      state.query || state.genre !== "all"
-        ? await searchCatalog(state.query || state.genre, state.entity)
+    const catalog = state.query
+      ? await searchCatalog(state.query, state.entity)
+      : state.genre !== "all"
+        ? await searchByGenre(state.genre, state.entity)
         : await LIST_FETCHERS[state.entity][state.category]();
 
     if (requestId !== loadRequest) {
@@ -238,7 +256,6 @@ export const initSearchView = () => {
   }
 
   state.selection = fillGenreSelect(genreSelect, state.selection, [buildListingGroup()]);
-  decadeField.hidden = state.category !== "classics";
 
   entitySelect?.addEventListener("change", () => {
     state.entity = entitySelect.value;
@@ -258,7 +275,6 @@ export const initSearchView = () => {
     if (value.startsWith("list:")) {
       state.category = value.slice(5);
       state.genre = "all";
-      decadeField.hidden = state.category !== "classics";
     } else {
       state.genre = value;
     }

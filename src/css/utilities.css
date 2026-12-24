@@ -1,0 +1,30 @@
+/* =========================================================
+   Texto en marquesina cuando no cabe en su espacio
+   ========================================================= */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee__text {
+  display: inline-block;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.marquee.has-overflow .marquee__text {
+  animation: marquee-scroll 9s ease-in-out infinite alternate;
+}
+
+@keyframes marquee-scroll {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+
+  88%,
+  100% {
+    transform: translateX(calc(-1 * var(--marquee-offset, 0px)));
+  }
+}
+

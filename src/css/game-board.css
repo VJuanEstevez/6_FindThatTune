@@ -1,0 +1,236 @@
+.game__board {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.game__status {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.game__round {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.game__round-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.game__round-number {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.game__question {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.game__progress {
+  flex: 1;
+  min-width: 8rem;
+  height: 0.5rem;
+  accent-color: var(--color-accent);
+}
+
+.game__play-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+
+
+.game__options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.game__option {
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.is-correct {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  &.is-wrong {
+    border-color: #f87171;
+    color: #f87171;
+  }
+}
+
+.game__option-title {
+  overflow-wrap: anywhere;
+}
+
+.game__option-artist {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.game__result {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  align-self: start;
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.game__start {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  text-align: center;
+}
+
+.game__start-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.game__start-text {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.game__start-button {
+  padding: var(--space-3) var(--space-5);
+  font-size: 1rem;
+}
+
+.game__setup [data-game-start] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.game__feedback {
+  position: fixed;
+  left: var(--size-drawer);
+  right: 0;
+  bottom: var(--space-4);
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-block: 1px solid var(--color-accent);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-dialog);
+
+  &.is-correct {
+    border-block-color: #34d399;
+    background-color: color-mix(in srgb, #34d399 16%, var(--glass-bg));
+  }
+
+  &.is-wrong {
+    border-block-color: #f87171;
+    background-color: color-mix(in srgb, #f87171 16%, var(--glass-bg));
+  }
+}
+
+.game__message {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  text-align: center;
+
+  &.is-correct {
+    color: var(--color-accent);
+  }
+
+  &.is-wrong {
+    color: #f87171;
+  }
+}
+
+.game__answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.game__answer-info {
+  text-align: center;
+}
+
+.game__cover {
+  flex: none;
+  width: 9.375rem;
+  height: 9.375rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-artwork);
+}
+
+.game__answer-title {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.game__answer-artist,
+.game__answer-album {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+

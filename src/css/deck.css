@@ -1,0 +1,100 @@
+/* =========================================================
+   Pantalla Reproductor: vinilo y casete
+   ========================================================= */
+.player-tabs {
+  display: flex;
+  flex: none;
+  justify-self: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+}
+
+.player-tabs__option {
+  padding: calc(var(--space-2) * 0.75) calc(var(--space-4) * 0.75);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: calc(0.875rem * 0.75);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  &[aria-selected="true"] {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.player-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  align-items: stretch;
+  gap: var(--space-4);
+  min-height: 0;
+  max-width: 75rem;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+}
+
+.deck__stage {
+  position: relative;
+}
+
+.deck__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--ambient-image, none);
+  background-position: center;
+  background-size: cover;
+  filter: blur(3.5rem) saturate(1.3);
+  opacity: 0.35;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+.deck__stage > * {
+  position: relative;
+}
+
+.deck__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 20rem;
+  view-transition-name: deck-stage;
+}
+

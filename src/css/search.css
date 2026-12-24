@@ -1,0 +1,106 @@
+/* =========================================================
+   Pantalla Buscar: filtros y resultados
+   ========================================================= */
+.search-filters {
+  display: flex;
+  align-self: flex-start;
+  align-items: end;
+  justify-content: flex-end;
+  flex: none;
+  flex-wrap: wrap;
+  gap: calc(var(--space-3) * 0.85);
+  margin-left: auto;
+}
+
+.search-field {
+  display: grid;
+  gap: calc(var(--space-1) * 0.85);
+  min-width: 8.5rem;
+}
+
+.search-field__label {
+  text-align: left;
+  color: var(--color-text-muted);
+  font-size: calc(0.75rem * 0.85);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.search-field__select {
+  width: 100%;
+  height: calc(var(--control-height) * 0.85);
+  padding: 0 calc(var(--space-3) * 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--glass-bg);
+  color: var(--color-text);
+  font-size: calc(0.875rem * 0.85);
+  cursor: pointer;
+  transition: border-color var(--transition);
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+}
+
+.view-switch {
+  display: flex;
+  gap: calc(var(--space-1) * 0.85);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.view-switch__option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-2) * 0.85);
+  height: calc(var(--control-height) * 0.85);
+  padding: 0 calc(var(--space-3) * 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: calc(0.8125rem * 0.85);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background-color var(--transition);
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  &:has(input:checked) {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: calc(var(--icon-sm) * 0.85);
+    height: calc(var(--icon-sm) * 0.85);
+  }
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--size-header) + var(--space-4));
+}
+
+.album-grid > .album-slider__status {
+  grid-column: 1 / -1;
+}
+

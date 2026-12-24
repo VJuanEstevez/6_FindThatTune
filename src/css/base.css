@@ -1,0 +1,195 @@
+/* =========================================================
+   Design tokens
+   ========================================================= */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0b0b12;
+  --color-surface: #14141f;
+  --color-surface-raised: #1d1d2b;
+  --color-border: #2b2b3c;
+  --color-text: #f4f4f8;
+  --color-text-muted: #a8a8be;
+  --color-accent: #a78bfa;
+  --color-accent-strong: #8b5cf6;
+  --color-accent-soft: rgb(139 92 246 / 0.16);
+  --color-focus: #c4b5fd;
+  --color-drawer-start: #161622;
+  --color-drawer-end: #101018;
+  --color-header: rgb(11 11 18 / 0.85);
+  --color-border-hover: #3b3b52;
+  --color-logo-contrast: #1a0f36;
+  --color-accent-glow: rgb(139 92 246 / 0.3);
+  --size-drawer: 16.25rem;
+  --size-header: 3.75rem;
+  --size-logo: 3.75rem;
+  --grid-columns: 4;
+  --control-height: 2.25rem;
+  --icon-sm: 1rem;
+  --icon-md: 1.125rem;
+  --icon-lg: 1.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-bg: color-mix(in srgb, var(--color-surface) 58%, transparent);
+  --glass-border: color-mix(in srgb, var(--color-text) 20%, transparent);
+  --glass-blur: blur(1rem) saturate(1.55);
+  --shadow-card: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+  --shadow-raised: 0 0.5rem 1.25rem rgb(0 0 0 / 0.3);
+  --shadow-dialog: 0 1.25rem 3rem rgb(0 0 0 / 0.4);
+  --shadow-artwork: 0 0.75rem 1.75rem rgb(0 0 0 / 0.55), 0 0.25rem 0.6rem rgb(0 0 0 / 0.4);
+}
+
+/* =========================================================
+   Reset y base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(60rem 40rem at 12% -10%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 62%),
+    radial-gradient(50rem 36rem at 108% 8%, var(--color-accent-soft), transparent 65%),
+    radial-gradient(45rem 35rem at 55% 115%, color-mix(in srgb, var(--color-accent-strong) 10%, transparent), transparent 65%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: 1.5;
+  caret-color: var(--color-accent);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   Ambient blur: portada ampliada, centrada y desenfocada
+   ========================================================= */
+.ambient-blur {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ambient-blur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--ambient-image, none);
+  background-position: center;
+  background-size: cover;
+  filter: blur(3rem) saturate(1.15);
+  opacity: 0.5;
+  transform: scale(1.4);
+  pointer-events: none;
+}
+
+.album-card.ambient-blur::before {
+  filter: blur(3rem) saturate(1.6) brightness(1.25);
+  opacity: 0.9;
+}
+

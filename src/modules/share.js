@@ -39,13 +39,7 @@ const copyText = async (value) => {
   textarea.remove();
 };
 
-export const shareItem = async (item) => {
-  if (!item?.title) {
-    return;
-  }
-
-  const payload = buildPayload(item);
-
+const sharePayload = async (payload, copiedMessage = "Enlace copiado") => {
   if (navigator.share) {
     try {
       await navigator.share(payload);
@@ -59,10 +53,35 @@ export const shareItem = async (item) => {
 
   try {
     await copyText(`${payload.text}\n${payload.url}`);
-    showToast("Enlace copiado");
+    showToast(copiedMessage);
   } catch {
     showToast("No se pudo copiar el enlace");
   }
+};
+
+export const shareItem = async (item) => {
+  if (!item?.title) {
+    return;
+  }
+  await sharePayload(buildPayload(item));
+};
+
+export const shareFavorites = async (items) => {
+  if (!items?.length) {
+    return;
+  }
+
+  const lines = items.map((item) =>
+    item.artist ? `${item.title} — ${item.artist}` : item.title
+  );
+  await sharePayload(
+    {
+      title: "Mis favoritos — Find That Song",
+      text: `Mis favoritos en Find That Song (${items.length}):\n${lines.join("\n")}`,
+      url: window.location.href,
+    },
+    "Lista copiada"
+  );
 };
 
 export const createShareButton = (item, className = "share-button") => {

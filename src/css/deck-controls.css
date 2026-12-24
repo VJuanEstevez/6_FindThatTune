@@ -1,0 +1,229 @@
+.deck__info {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.deck__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.deck__favorite {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.favorite-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.deck__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.deck__artist {
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.deck__controls {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.deck__button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &--main {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+
+    &:hover {
+      color: var(--color-bg);
+      filter: brightness(1.08);
+    }
+  }
+}
+
+.up-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.up-next__title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.up-next__list {
+  display: grid;
+  align-content: start;
+  flex: 1;
+  gap: var(--space-1);
+  min-height: 4rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.up-next__empty {
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.up-next__item {
+  display: grid;
+  grid-template-columns: 1.5rem 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+
+  &:hover {
+    border-color: var(--color-border);
+    background-color: var(--color-surface-raised);
+  }
+}
+
+.up-next__order {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.up-next__cover {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-artwork);
+}
+
+.up-next__info {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.up-next__title-song {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.up-next__artist {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.up-next__now {
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.up-next li.is-current .up-next__item {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.up-next li.is-current .up-next__order {
+  color: var(--color-accent);
+}
+
+.up-next li.is-played .up-next__item {
+  opacity: 0.6;
+}
+
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

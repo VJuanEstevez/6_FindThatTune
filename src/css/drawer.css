@@ -1,0 +1,182 @@
+/* =========================================================
+   Estructura del dashboard
+   ========================================================= */
+.dashboard {
+  display: grid;
+  grid-template-columns: var(--size-drawer) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.drawer {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--color-drawer-start) 0%, var(--color-drawer-end) 100%);
+  border-right: 1px solid var(--color-border);
+}
+
+.drawer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-4);
+}
+
+.drawer__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-logo);
+  height: var(--size-logo);
+  border-radius: var(--radius-md);
+}
+
+.drawer__logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.drawer__title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.drawer__title span {
+  color: var(--color-accent);
+}
+
+.drawer__nav {
+  flex: 1;
+  min-height: 0;
+}
+
+.drawer__footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.drawer-is-open {
+  overflow: hidden;
+}
+
+.nav-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+
+  &:hover {
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    transform: translateX(0.125rem);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.is-active {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+}
+
+.nav-link__icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.nav-link__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+
+  &:hover {
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+}
+
+.drawer__footer .settings-button:not([hidden]) + .settings-button {
+  margin-top: var(--space-1);
+}
+
+.settings-button__icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.dashboard__content {
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+

@@ -1,0 +1,26 @@
+/* Find That Song: puntos de entrada de estilos (orden de cascada = orden de importacion). */
+@import "./base.css";
+@import "./drawer.css";
+@import "./header.css";
+@import "./home.css";
+@import "./cards.css";
+@import "./search.css";
+@import "./buttons.css";
+@import "./favorite-popover.css";
+@import "./album-list.css";
+@import "./themes.css";
+@import "./modal-settings.css";
+@import "./modal-artist.css";
+@import "./deck.css";
+@import "./formats.css";
+@import "./deck-controls.css";
+@import "./utilities.css";
+@import "./player.css";
+@import "./modal-lyrics.css";
+@import "./player-queue.css";
+@import "./game.css";
+@import "./game-board.css";
+@import "./scores.css";
+@import "./responsive.css";
+@import "./responsive-mobile.css";
+@import "./accessibility.css";

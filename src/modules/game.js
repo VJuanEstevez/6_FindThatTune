@@ -7,9 +7,10 @@ const STORAGE_KEY = "find-that-song-game";
 const HISTORY_LIMIT = 20;
 
 const board = document.querySelector("[data-game-board]");
+const gameHeading = document.querySelector("[data-game-heading]");
 const feedback = document.querySelector("[data-game-feedback]");
 const startArea = document.querySelector("[data-game-start-area]");
-const restartButton = document.querySelector("[data-game-restart]");
+const scoresOpen = document.querySelector("[data-game-scores-open]");
 const round = document.querySelector("[data-game-round]");
 const result = document.querySelector("[data-game-result]");
 const gameDeckContainer = document.querySelector("[data-game-deck]");
@@ -31,7 +32,6 @@ const totalRoundsSelect = document.querySelector("[data-game-total-rounds]");
 const settingsDialog = document.querySelector("#game-settings-dialog");
 const scoresDialog = document.querySelector("#game-scores-dialog");
 const settingsClose = document.querySelector("[data-game-settings-close]");
-const scoresOpen = document.querySelector("[data-game-scores-open]");
 const scoresClose = document.querySelector("[data-game-scores-close]");
 const confirmDialog = document.querySelector("#game-confirm-dialog");
 const confirmTitle = document.querySelector("#game-confirm-title");
@@ -43,8 +43,9 @@ const roundNumberText = document.querySelector("[data-game-round-number]");
 const playerNameInput = document.querySelector("[data-game-player-name]");
 const playerText = document.querySelector("[data-game-player]");
 const startButton = document.querySelector("[data-game-start]");
-const repeatButton = document.querySelector("[data-game-repeat]");
+
 const nextButton = document.querySelector("[data-game-next]");
+const roundActionButton = document.querySelector("[data-game-round-action]");
 const resetButton = document.querySelector("[data-game-reset]");
 const summary = document.querySelector("[data-game-summary]");
 const historyBody = document.querySelector("[data-game-history]");
@@ -302,9 +303,16 @@ const handleAnswer = (option, button) => {
   if (answerBlock) {
     answerBlock.hidden = true;
   }
-  nextButton.hidden = false;
+  nextButton.hidden = true;
   feedback.hidden = false;
-  repeatButton.disabled = true;
+  if (roundActionButton) {
+    roundActionButton.textContent = "Siguiente ronda";
+    roundActionButton.hidden = false;
+    roundActionButton.onclick = () => startRound();
+  }
+  feedback.classList.toggle("is-correct", correct);
+  feedback.classList.toggle("is-wrong", !correct);
+
   progress.value = "100";
   playTrack(current, [current]);
   moveDeckToGame();
@@ -317,9 +325,15 @@ const endGame = () => {
   round.hidden = true;
   result.hidden = true;
   nextButton.hidden = true;
+  if (roundActionButton) {
+    roundActionButton.hidden = true;
+  }
   feedback.hidden = false;
   startArea.hidden = false;
-  restartButton.hidden = true;
+  if (gameHeading) {
+    gameHeading.hidden = false;
+  }
+
   roundNumberText.hidden = true;
   message.hidden = false;
   message.classList.remove("is-correct", "is-wrong");
@@ -341,14 +355,18 @@ const startRound = async (reset = false) => {
 
   answered = false;
   startArea.hidden = true;
-  restartButton.hidden = false;
+
   board.hidden = false;
   round.hidden = true;
   result.hidden = true;
   message.hidden = true;
   nextButton.hidden = true;
   feedback.hidden = true;
-  repeatButton.disabled = false;
+  if (roundActionButton) {
+    roundActionButton.hidden = true;
+  }
+  feedback.classList.remove("is-correct", "is-wrong");
+
   roundNumber += 1;
   roundNumberText.hidden = false;
   roundNumberText.textContent = `Ronda ${roundNumber} de ${totalRounds}`;
@@ -363,7 +381,16 @@ const startRound = async (reset = false) => {
         statusText.textContent = "Escribe el nombre de un artista para jugar.";
         return;
       }
-      songs = await searchArtistSongs(artist);
+      if (artist.length < 2) {
+        statusText.textContent = "El nombre del artista debe tener al menos 2 caracteres.";
+        return;
+      }
+      try {
+        songs = await searchArtistSongs(artist);
+      } catch {
+        statusText.textContent = `No se encontraron canciones para «${artist}».`;
+        return;
+      }
     } else {
       const genre = genreSelect.value;
       songs = genre === "all" ? await fetchTrendingSongs() : await searchCatalog(genre, "songs");
@@ -396,7 +423,15 @@ const startRound = async (reset = false) => {
     renderOptions();
     statusText.hidden = true;
     round.hidden = false;
+    if (gameHeading) {
+      gameHeading.hidden = true;
+    }
     playFragment();
+    if (roundActionButton) {
+      roundActionButton.textContent = "Repetir fragmento";
+      roundActionButton.hidden = false;
+      roundActionButton.onclick = playFragment;
+    }
   } catch {
     statusText.textContent = "No se pudieron cargar las canciones. Inténtalo de nuevo.";
   }
@@ -465,7 +500,6 @@ export const initGame = () => {
       settingsDialog?.showModal();
     }
   });
-  restartButton?.addEventListener("click", openRestartConfirm);
   confirmCancel.forEach((button) => button.addEventListener("click", () => confirmDialog?.close()));
   confirmAccept?.addEventListener("click", () => {
     confirmDialog?.close();
@@ -476,7 +510,6 @@ export const initGame = () => {
     settingsDialog?.close();
     startRound(true);
   });
-  repeatButton?.addEventListener("click", playFragment);
   nextButton?.addEventListener("click", () => startRound());
 
   resetButton?.addEventListener("click", () => {
@@ -495,9 +528,12 @@ export const initGame = () => {
     }
     if (event.detail.view === "game") {
       startArea.hidden = false;
+      if (gameHeading) {
+        gameHeading.hidden = false;
+      }
       board.hidden = true;
       feedback.hidden = true;
-      restartButton.hidden = true;
+    
       roundNumberText.hidden = true;
     }
   });
