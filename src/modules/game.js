@@ -2,6 +2,7 @@ import { fetchTrendingSongs, searchArtistSongs, searchCatalog } from "./albums.j
 import { fillGenreSelect, subscribeGenres } from "./genres.js";
 import { initGhostAutocomplete } from "./ghost-autocomplete.js";
 import { pausePlayback, playTrack } from "./player.js";
+import { setArtwork } from "./artwork.js";
 
 const STORAGE_KEY = "find-that-song-game";
 const HISTORY_LIMIT = 20;
@@ -288,7 +289,7 @@ const handleAnswer = (option, button) => {
   message.classList.toggle("is-wrong", !correct);
   message.hidden = false;
 
-  cover.src = current.artwork;
+  setArtwork(cover, current.artwork, "9.375rem");
   cover.alt = `Portada de ${current.title}`;
   answerTitle.textContent = current.title;
   answerArtist.textContent = current.artist;

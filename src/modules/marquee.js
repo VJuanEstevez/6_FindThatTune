@@ -1,25 +1,49 @@
 const OFFSET_PROPERTY = "--marquee-offset";
 const registered = new Set();
+const pending = new Set();
+let frame = 0;
 
-const measure = (element) => {
-  const text = element.querySelector(".marquee__text");
-  if (!text) {
-    return;
-  }
+const flush = () => {
+  frame = 0;
+  const elements = [...pending];
+  pending.clear();
 
-  element.classList.remove("has-overflow");
-  element.style.removeProperty(OFFSET_PROPERTY);
+  // Primera fase: solo lecturas de layout (una unica redistribucion por lote).
+  const measurements = [];
+  elements.forEach((element) => {
+    if (!element.isConnected) {
+      registered.delete(element);
+      return;
+    }
+    const text = element.querySelector(".marquee__text");
+    if (!text) {
+      return;
+    }
+    measurements.push([element, Math.ceil(text.scrollWidth - element.clientWidth)]);
+  });
 
-  const overflow = Math.ceil(text.scrollWidth - element.clientWidth);
-  if (overflow > 1) {
-    element.style.setProperty(OFFSET_PROPERTY, `${overflow}px`);
-    element.classList.add("has-overflow");
+  // Segunda fase: solo escrituras de estilo/clase.
+  measurements.forEach(([element, overflow]) => {
+    const hasOverflow = overflow > 1;
+    element.classList.toggle("has-overflow", hasOverflow);
+    if (hasOverflow) {
+      element.style.setProperty(OFFSET_PROPERTY, `${overflow}px`);
+    } else {
+      element.style.removeProperty(OFFSET_PROPERTY);
+    }
+  });
+};
+
+const schedule = (element) => {
+  pending.add(element);
+  if (frame === 0) {
+    frame = requestAnimationFrame(flush);
   }
 };
 
 export const refreshMarquee = (element) => {
   if (element) {
-    requestAnimationFrame(() => measure(element));
+    schedule(element);
   }
 };
 
@@ -37,22 +61,21 @@ export const setMarqueeText = (element, value) => {
 
   text.textContent = value ?? "";
   registered.add(element);
-  requestAnimationFrame(() => measure(element));
+  schedule(element);
 };
 
 export const initMarquee = () => {
-  let frame = 0;
   const refreshAll = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      registered.forEach((element) => {
-        if (element.isConnected) {
-          measure(element);
-        } else {
-          registered.delete(element);
-        }
-      });
+    registered.forEach((element) => {
+      if (element.isConnected) {
+        pending.add(element);
+      } else {
+        registered.delete(element);
+      }
     });
+    if (frame === 0) {
+      frame = requestAnimationFrame(flush);
+    }
   };
 
   window.addEventListener("resize", refreshAll);

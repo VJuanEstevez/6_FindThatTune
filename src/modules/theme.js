@@ -4,7 +4,7 @@ const DEFAULT_THEME = "violet";
 
 const root = document.documentElement;
 const dialog = document.querySelector("#theme-dialog");
-const settingsButton = document.querySelector("[data-settings-open]");
+const settingsButtons = document.querySelectorAll("[data-settings-open]");
 const closeButton = document.querySelector("[data-dialog-close]");
 const themeInputs = document.querySelectorAll('input[name="theme"]');
 
@@ -37,10 +37,12 @@ const applyTheme = (theme) => {
 export const initTheme = () => {
   applyTheme(readStoredTheme() ?? DEFAULT_THEME);
 
-  settingsButton?.addEventListener("click", () => {
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+  settingsButtons.forEach((settingsButton) => {
+    settingsButton.addEventListener("click", () => {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    });
   });
 
   closeButton?.addEventListener("click", () => dialog.close());

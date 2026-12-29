@@ -1,0 +1,73 @@
+/* =========================================================
+   Tab Bar móvil: navegación inferior por secciones
+   ========================================================= */
+.tab-bar {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .tab-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--glass-border);
+    background-color: var(--color-header);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .tab-bar__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tab-bar__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: var(--size-tab-bar);
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: color var(--transition);
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &.is-active {
+      color: var(--color-accent);
+
+      &::before {
+        position: absolute;
+        top: 0;
+        width: 1.75rem;
+        height: 0.1875rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--color-accent);
+        content: "";
+      }
+    }
+  }
+
+  .tab-bar__icon {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+  }
+
+  .tab-bar__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

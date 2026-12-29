@@ -1,8 +1,13 @@
 import { getItemId, isFavorite, toggleFavorite } from "./favorites.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
-import { createShareButton } from "./share.js";
 import { setMarqueeText } from "./marquee.js";
+import { setArtwork } from "./artwork.js";
+
+const TILE_SIZES =
+  "(max-width: 36rem) calc(100vw - 4rem), (max-width: 48rem) calc(50vw - 3rem), (max-width: 80rem) 30vw, 17rem";
+export const CAROUSEL_TILE_SIZES = "(max-width: 26rem) 68vw, 17rem";
+const ROW_SIZE = "2.75rem";
 
 const create = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -21,20 +26,26 @@ const createIcon = (paths) => {
   return wrapper.firstElementChild;
 };
 
-const createCover = (item, variant) => {
-  const frame = document.createElement("span");
-  frame.className = `album-cover-frame album-cover-frame--${variant}`;
+const createCover = (item, variant, queue, sizes) => {
+  const frame = document.createElement("button");
+  frame.type = "button";
+  frame.className = `album-cover-frame album-cover-frame--${variant} album-cover-frame--play`;
+  frame.setAttribute("aria-label", `Reproducir ${item.title}`);
 
   const image = document.createElement("img");
   image.className = "album-cover-frame__image";
-  image.src = item.artwork;
-  image.alt = `Portada de ${item.title}`;
+  setArtwork(image, item.artwork, sizes);
+  image.alt = "";
   image.width = 600;
   image.height = 600;
   image.loading = "lazy";
   image.decoding = "async";
 
   frame.append(image);
+  frame.addEventListener("click", (event) => {
+    event.stopPropagation();
+    playTrack(item, queue);
+  });
   return frame;
 };
 
@@ -65,7 +76,7 @@ const syncFavoriteButton = (button, item) => {
   );
 };
 
-const createFavoriteButton = (item) => {
+export const createFavoriteButton = (item) => {
   const button = create("button", "favorite-button");
   button.type = "button";
   button.append(
@@ -84,22 +95,6 @@ const createFavoriteButton = (item) => {
   return button;
 };
 
-const attachPlay = (element, item, queue) => {
-  element.classList.add("is-playable");
-  element.tabIndex = 0;
-  element.setAttribute("role", "button");
-  element.setAttribute("aria-label", `Reproducir ${item.title}`);
-
-  const play = () => playTrack(item, queue);
-  element.addEventListener("click", play);
-  element.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      play();
-    }
-  });
-};
-
 export const syncFavoriteButtons = (root = document) => {
   root.querySelectorAll(".favorite-button").forEach((button) => {
     syncFavoriteButton(button, {
@@ -109,17 +104,11 @@ export const syncFavoriteButtons = (root = document) => {
   });
 };
 
-export const createTile = (item, queue = [item]) => {
+export const createTile = (item, queue = [item], sizes = TILE_SIZES) => {
   const tile = create("article", "album-tile");
   const body = create("div", "album-tile__body");
   body.append(createMarqueeHeading("album-tile__title", item.title), createArtistButton(item));
-  tile.append(
-    createCover(item, "tile"),
-    body,
-    createShareButton(item),
-    createFavoriteButton(item)
-  );
-  attachPlay(tile, item, queue);
+  tile.append(createCover(item, "tile", queue, sizes), body, createFavoriteButton(item));
   return tile;
 };
 
@@ -128,12 +117,10 @@ export const createRow = (item, queue = [item]) => {
   const info = create("div", "track-row__info");
   info.append(createMarqueeHeading("track-row__title", item.title), createArtistButton(item));
   row.append(
-    createCover(item, "row"),
+    createCover(item, "row", queue, ROW_SIZE),
     info,
     create("span", "track-row__genre", item.genre),
-    createShareButton(item),
     createFavoriteButton(item)
   );
-  attachPlay(row, item, queue);
   return row;
 };

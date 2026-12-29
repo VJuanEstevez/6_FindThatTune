@@ -9,7 +9,12 @@ import {
   searchByGenre,
   searchCatalog,
 } from "./albums.js";
-import { createTile, createRow, syncFavoriteButtons } from "./album-card.js";
+import {
+  CAROUSEL_TILE_SIZES,
+  createTile,
+  createRow,
+  syncFavoriteButtons,
+} from "./album-card.js";
 import { renderCarousel } from "./album-carousel.js";
 import { subscribeFavorites } from "./favorites.js";
 import { addGenres, fillGenreSelect, subscribeGenres } from "./genres.js";
@@ -143,7 +148,7 @@ const renderPage = () => {
 
   if (state.mode === "carousel") {
     pagination.hidden = true;
-    renderCarousel(grid, items, (item, queue) => createTile(item, queue), {
+    renderCarousel(grid, items, (item, queue) => createTile(item, queue, CAROUSEL_TILE_SIZES), {
       initialIndex: (currentPage - 1) * PAGE_SIZE,
       onActiveChange: (index) => {
         currentPage = Math.floor(index / PAGE_SIZE) + 1;

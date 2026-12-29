@@ -1,3 +1,5 @@
+import { setArtwork } from "./artwork.js";
+
 let popover = null;
 let hideTimer = null;
 
@@ -56,7 +58,7 @@ export const showFavoriteAddedPopover = (item) => {
   const cover = el.querySelector(".favorite-popover__cover");
   const track = el.querySelector(".favorite-popover__track");
   if (item.artwork) {
-    cover.src = item.artwork;
+    setArtwork(cover, item.artwork, "3.5rem");
   }
   track.textContent = item.artist ? `${item.title} — ${item.artist}` : item.title;
 

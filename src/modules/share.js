@@ -1,6 +1,3 @@
-const SHARE_ICON =
-  '<circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />';
-
 let toast = null;
 let toastTimer = null;
 
@@ -64,36 +61,4 @@ export const shareItem = async (item) => {
     return;
   }
   await sharePayload(buildPayload(item));
-};
-
-export const shareFavorites = async (items) => {
-  if (!items?.length) {
-    return;
-  }
-
-  const lines = items.map((item) =>
-    item.artist ? `${item.title} — ${item.artist}` : item.title
-  );
-  await sharePayload(
-    {
-      title: "Mis favoritos — Find That Song",
-      text: `Mis favoritos en Find That Song (${items.length}):\n${lines.join("\n")}`,
-      url: window.location.href,
-    },
-    "Lista copiada"
-  );
-};
-
-export const createShareButton = (item, className = "share-button") => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = className;
-  button.setAttribute("aria-label", `Compartir ${item.title} de ${item.artist ?? ""}`);
-  button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${SHARE_ICON}</svg>`;
-  button.addEventListener("click", (event) => {
-    event.stopPropagation();
-    event.preventDefault();
-    shareItem(item);
-  });
-  return button;
 };

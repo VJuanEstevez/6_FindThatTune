@@ -1,8 +1,12 @@
 import { fetchTrendingArtists } from "./albums.js";
 import { playTrack } from "./player.js";
 import { openArtist } from "./artist-modal.js";
-import { createShareButton } from "./share.js";
+import { createFavoriteButton, syncFavoriteButtons } from "./album-card.js";
+import { subscribeFavorites } from "./favorites.js";
 import { setMarqueeText } from "./marquee.js";
+import { setArtwork } from "./artwork.js";
+
+const FEATURE_SIZES = "(max-width: 48rem) 14rem, 17rem";
 
 const AUTOPLAY_DELAY = 5500;
 
@@ -41,19 +45,30 @@ const createIcon = (paths) => {
 const createSlide = (album, index, queue) => {
   const slide = create("li", "album-slide");
   const card = create("article", "album-card ambient-blur");
-  card.style.setProperty("--ambient-image", `url("${album.artwork}")`);
+  card.style.setProperty(
+    "--ambient-image",
+    `url("${album.artwork.replace(/\/\d+x\d+bb\.jpg$/, "/100x100bb.jpg")}")`,
+  );
 
-  const cover = document.createElement("span");
-  cover.className = "album-cover-frame album-cover-frame--feature";
+  const cover = document.createElement("button");
+  cover.type = "button";
+  cover.className = "album-cover-frame album-cover-frame--feature album-cover-frame--play";
+  cover.setAttribute("aria-label", `Reproducir ${album.title}`);
   const coverImage = document.createElement("img");
   coverImage.className = "album-cover-frame__image";
-  coverImage.src = album.artwork;
-  coverImage.alt = `Portada del álbum ${album.title}`;
+  setArtwork(coverImage, album.artwork, FEATURE_SIZES);
+  coverImage.alt = "";
   coverImage.width = 600;
   coverImage.height = 600;
-  coverImage.loading = "lazy";
+  if (index === 0) {
+    coverImage.loading = "eager";
+    coverImage.setAttribute("fetchpriority", "high");
+  } else {
+    coverImage.loading = "lazy";
+  }
   coverImage.decoding = "async";
   cover.append(coverImage);
+  cover.addEventListener("click", () => playTrack(album, queue));
 
   const artistButton = create("button", "artist-link marquee marquee--on-hover");
   setMarqueeText(artistButton, album.artist);
@@ -76,20 +91,7 @@ const createSlide = (album, index, queue) => {
   meta.append(genre, release);
   body.append(meta);
 
-  card.append(cover, body, createShareButton(album, "share-button album-slider__share"));
-
-  card.classList.add("is-playable");
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Reproducir ${album.title}`);
-  const play = () => playTrack(album, queue);
-  card.addEventListener("click", play);
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      play();
-    }
-  });
+  card.append(cover, body, createFavoriteButton(album));
 
   slide.append(card);
   return slide;
@@ -297,6 +299,8 @@ export const initAlbumSlider = () => {
       setPaused(false);
     }
   });
+
+  subscribeFavorites(() => syncFavoriteButtons(slider));
 
   document.addEventListener("visibilitychange", syncAutoplay);
   reducedMotion.addEventListener("change", syncAutoplay);

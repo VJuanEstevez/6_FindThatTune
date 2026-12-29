@@ -62,7 +62,7 @@
 
 .track-row {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 8rem) 2rem 2rem;
+  grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 8rem) 2.75rem;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);

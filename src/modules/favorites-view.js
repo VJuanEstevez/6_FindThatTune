@@ -1,16 +1,14 @@
-import { createTile, createRow } from "./album-card.js";
+import { CAROUSEL_TILE_SIZES, createTile, createRow } from "./album-card.js";
 import { renderCarousel } from "./album-carousel.js";
 import { getFavorites, subscribeFavorites } from "./favorites.js";
 import { canonicalizeGenre, isExcludedGenre } from "./genres.js";
-import { shareFavorites } from "./share.js";
 
 const grid = document.querySelector("[data-favorites-grid]");
 const genreSelect = document.querySelector("[data-favorites-genre]");
 const typeSelect = document.querySelector("[data-favorites-type]");
 const viewInputs = document.querySelectorAll('input[name="favorites-view-mode"]');
-const shareButton = document.querySelector("[data-favorites-share]");
 
-const state = { genre: "all", type: "albums", mode: "cards" };
+const state = { genre: "all", type: "albums", mode: "cards", query: "" };
 
 const create = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -31,12 +29,33 @@ const createStatus = (message) => {
 
 const itemsByType = () => getFavorites().filter((item) => (item.type ?? "albums") === state.type);
 
+const normalize = (value) =>
+  (value ?? "")
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+const matchesQuery = (item) => {
+  const needle = normalize(state.query);
+  if (!needle) {
+    return true;
+  }
+  return [item.title, item.artist, item.genre].some((field) =>
+    normalize(field).includes(needle)
+  );
+};
+
 const filteredItems = () => {
-  const items = itemsByType();
+  const items = itemsByType().filter(matchesQuery);
   if (state.genre === "all") {
     return items;
   }
   return items.filter((item) => canonicalizeGenre(item.genre) === state.genre);
+};
+
+export const setFavoritesQuery = (query) => {
+  state.query = query.trim();
+  render();
 };
 
 const populateGenres = () => {
@@ -65,23 +84,8 @@ const populateGenres = () => {
   genreSelect.value = state.genre;
 };
 
-const syncShareButton = () => {
-  if (!shareButton) {
-    return;
-  }
-  const count = getFavorites().length;
-  shareButton.disabled = count === 0;
-  shareButton.setAttribute(
-    "aria-label",
-    count === 1
-      ? "Compartir lista de favoritos (1 elemento)"
-      : `Compartir lista de favoritos (${count} elementos)`
-  );
-};
-
 const render = () => {
   populateGenres();
-  syncShareButton();
 
   const items = filteredItems();
   if (items.length === 0) {
@@ -94,7 +98,7 @@ const render = () => {
   }
 
   if (state.mode === "carousel") {
-    renderCarousel(grid, items, (item, queue) => createTile(item, queue));
+    renderCarousel(grid, items, (item, queue) => createTile(item, queue, CAROUSEL_TILE_SIZES));
     return;
   }
 
@@ -134,8 +138,6 @@ export const initFavoritesView = () => {
       render();
     });
   });
-
-  shareButton?.addEventListener("click", () => shareFavorites(getFavorites()));
 
   subscribeFavorites(render);
   render();

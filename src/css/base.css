@@ -22,6 +22,7 @@
   --color-accent-glow: rgb(139 92 246 / 0.3);
   --size-drawer: 16.25rem;
   --size-header: 3.75rem;
+  --size-tab-bar: 3.5rem;
   --size-logo: 3.75rem;
   --grid-columns: 4;
   --control-height: 2.25rem;
@@ -37,7 +38,8 @@
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-pill: 999px;
-  --font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+  --font-family-heading: "Futura", "Futura PT", "Jost Variable", "Century Gothic", system-ui, sans-serif;
+  --font-family-text: "Source Sans 3 Variable", system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
   --glass-bg: color-mix(in srgb, var(--color-surface) 58%, transparent);
@@ -74,7 +76,7 @@ body {
     radial-gradient(45rem 35rem at 55% 115%, color-mix(in srgb, var(--color-accent-strong) 10%, transparent), transparent 65%);
   background-attachment: fixed;
   color: var(--color-text);
-  font-family: var(--font-family);
+  font-family: var(--font-family-text);
   line-height: 1.5;
   caret-color: var(--color-accent);
   -webkit-font-smoothing: antialiased;
@@ -82,7 +84,28 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6,
+.home__subtitle,
+.theme-dialog__subtitle,
+.lyrics-dialog__subtitle,
+.deck__title,
+.player__title,
+.favorite-popover__heading,
+.up-next__title-song,
+.game__option-title,
+.artist-album__title {
+  font-family: var(--font-family-heading);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   letter-spacing: -0.02em;
 }
 
@@ -102,7 +125,9 @@ ul {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 

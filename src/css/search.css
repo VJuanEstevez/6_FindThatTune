@@ -104,3 +104,123 @@
   grid-column: 1 / -1;
 }
 
+/* Buscador de sección (Buscar y Favoritos) */
+.section-search {
+  flex: 1 1 20rem;
+  min-width: 0;
+  max-width: 36rem;
+}
+
+.ghost-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-form .ghost-field {
+  flex: 1;
+}
+
+.ghost-field__shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.ghost-field:focus-within .ghost-field__shadow {
+  opacity: 1;
+}
+
+.ghost-field__typed {
+  color: transparent;
+}
+
+.ghost-field__hint {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-form__icon {
+  position: absolute;
+  left: var(--space-3);
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-form__input {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 var(--space-4) 0 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-accent);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+}
+
+.search-form__voice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin-left: var(--space-2);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+
+  svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &.is-listening {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}

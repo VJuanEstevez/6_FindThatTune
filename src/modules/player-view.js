@@ -12,6 +12,12 @@ import { openArtist } from "./artist-modal.js";
 import { refreshMarquee, setMarqueeText } from "./marquee.js";
 import { isFavorite, subscribeFavorites, toggleFavorite } from "./favorites.js";
 import { shareItem } from "./share.js";
+import { setArtwork } from "./artwork.js";
+
+const VINYL_SIZE = "6.7rem";
+const POSTER_SIZE = "(max-width: 32rem) 72vw, 19rem";
+const CASSETTE_SIZE = "4.55rem";
+const UP_NEXT_SIZE = "2.5rem";
 
 const deck = document.querySelector("[data-deck]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,7 +75,7 @@ const renderUpNext = () => {
 
     const cover = document.createElement("img");
     cover.className = "up-next__cover";
-    cover.src = item.artwork;
+    setArtwork(cover, item.artwork, UP_NEXT_SIZE);
     cover.alt = "";
     cover.width = 40;
     cover.height = 40;
@@ -123,16 +129,19 @@ const render = () => {
 
   deckTitle.textContent = track?.title ?? "Selecciona una canción";
   deckArtist.textContent = track?.artist ?? "Reproductor";
-  vinylLabel.src = track?.artwork ?? PLACEHOLDER;
+  setArtwork(vinylLabel, track?.artwork ?? PLACEHOLDER, VINYL_SIZE);
   vinylLabel.alt = track ? `Portada de ${track.title}` : "";
-  albumPoster.src = track?.artwork ?? PLACEHOLDER;
+  setArtwork(albumPoster, track?.artwork ?? PLACEHOLDER, POSTER_SIZE);
   albumPoster.alt = track ? `Póster del álbum ${track.title}` : "";
   setMarqueeText(cassetteTrack, track?.title ?? "Selecciona una canción");
   cassetteArtist.textContent = track?.artist ?? "Reproductor";
-  cassetteCover.src = track?.artwork ?? PLACEHOLDER;
+  setArtwork(cassetteCover, track?.artwork ?? PLACEHOLDER, CASSETTE_SIZE);
   cassetteCover.alt = track ? `Portada de ${track.title}` : "";
 
-  deck.style.setProperty("--ambient-image", `url("${track?.artwork ?? PLACEHOLDER}")`);
+  deck.style.setProperty(
+    "--ambient-image",
+    `url("${track?.artwork.replace(/\/\d+x\d+bb\.jpg$/, "/100x100bb.jpg") ?? PLACEHOLDER}")`,
+  );
   deck.classList.toggle("is-playing", playing);
   toggleButton.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
   if (deckShare) {

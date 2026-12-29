@@ -1,0 +1,17 @@
+# Find That Song
+
+> Aplicación web para buscar canciones, artistas y álbumes, escuchar fragmentos, guardar favoritos, ver letras y jugar a adivinar la canción.
+
+## Secciones principales
+
+- [Inicio](./index.html): discos destacados en carrusel.
+- [Buscar](./index.html#search): búsqueda por canción, artista, álbum, género y década, con vistas de tarjetas, lista y carrusel 3D.
+- [Favoritos](./index.html#favorites): canciones y álbumes guardados.
+- [Reproductor](./index.html#player): reproductor con formatos vinilo, casete y póster, letras y cola.
+- [Juego](./index.html#game): adivina la canción por género o artista con clasificación.
+
+## Recursos
+
+- [Manifest](./manifest.webmanifest)
+- [Service Worker](./sw.js)
+- [Icono](./icons/icon-512.png)

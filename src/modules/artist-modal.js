@@ -1,3 +1,5 @@
+import { setArtwork } from "./artwork.js";
+
 const dialog = document.querySelector("#artist-dialog");
 const artistTitle = document.querySelector("#artist-dialog-title");
 const content = document.querySelector("[data-artist-content]");
@@ -84,7 +86,7 @@ const createAlbumButton = (album, collection) => {
 
   const cover = document.createElement("img");
   cover.className = "artist-album__cover";
-  cover.src = album.artwork;
+  setArtwork(cover, album.artwork, "3.5rem");
   cover.alt = "";
   cover.width = 56;
   cover.height = 56;

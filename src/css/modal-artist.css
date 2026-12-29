@@ -2,7 +2,11 @@
    Modal de discografía del artista
    ========================================================= */
 .artist-link {
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-1);
   border: 0;
   background-color: transparent;
   color: var(--color-text-muted);

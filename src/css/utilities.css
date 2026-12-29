@@ -22,7 +22,9 @@
 }
 
 button.marquee--on-hover {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-items: start;
 }
 
 .marquee--on-hover.has-overflow .marquee__text {

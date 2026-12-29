@@ -1,7 +1,10 @@
 /* Find That Song: puntos de entrada de estilos (orden de cascada = orden de importacion). */
+@import "@fontsource-variable/jost";
+@import "@fontsource-variable/source-sans-3";
 @import "./base.css";
 @import "./drawer.css";
 @import "./header.css";
+@import "./tab-bar.css";
 @import "./home.css";
 @import "./cards.css";
 @import "./search.css";
@@ -11,6 +14,7 @@
 @import "./album-list.css";
 @import "./themes.css";
 @import "./modal-settings.css";
+@import "./onboarding.css";
 @import "./modal-artist.css";
 @import "./deck.css";
 @import "./formats.css";

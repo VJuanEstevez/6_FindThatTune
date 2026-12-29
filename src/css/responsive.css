@@ -26,7 +26,7 @@
   }
 }
 
-@media (min-width: 60rem) and (max-width: 75rem) {
+@media (min-width: 48rem) and (max-width: 75rem) {
   :root {
     --size-drawer: 4.5rem;
   }
@@ -88,42 +88,6 @@
 }
 
 @media (max-width: 60rem) {
-  :root {
-    --size-drawer: 0rem;
-  }
-
-  .dashboard {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .header__menu,
-  .header__logo {
-    display: grid;
-  }
-
-  .drawer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    width: min(20rem, 85vw);
-    height: 100vh;
-    height: 100dvh;
-    padding-inline: var(--space-3);
-    align-items: stretch;
-    box-shadow: var(--shadow-dialog);
-    visibility: hidden;
-    transform: translateX(-100%);
-    transition:
-      transform var(--transition),
-      visibility var(--transition);
-  }
-
-  .drawer.is-open {
-    visibility: visible;
-    transform: translateX(0);
-  }
-
   .main {
     overflow-y: auto;
   }
@@ -150,6 +114,41 @@
 
   .game__header-buttons {
     flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 48rem) {
+  /* Slider de Inicio un 20% más alto: portada (17.28rem) + padding de la tarjeta */
+  .album-slide .album-card {
+    min-height: calc((17.28rem + var(--space-5) * 2) * 1.2);
+  }
+}
+
+@media (min-width: 48.0625rem) {
+  :root {
+    --size-header: 0rem;
+  }
+
+  .header {
+    display: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --size-drawer: 0rem;
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header__logo {
+    display: grid;
+  }
+
+  .drawer {
+    display: none;
   }
 }
 

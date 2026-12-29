@@ -61,6 +61,12 @@ export const renderCarousel = (container, items, createCard, { initialIndex = 0,
   let active = Math.min(Math.max(initialIndex, 0), cards.length - 1);
 
   const layout = () => {
+    // Lecturas de layout antes de cualquier escritura para evitar redistribuciones forzadas.
+    const activeCard = cards[active];
+    const centerOffset = activeCard
+      ? viewport.clientWidth / 2 - (activeCard.offsetLeft + activeCard.offsetWidth / 2)
+      : 0;
+
     cards.forEach((card, index) => {
       const offset = index - active;
       const absolute = Math.abs(offset);
@@ -71,9 +77,7 @@ export const renderCarousel = (container, items, createCard, { initialIndex = 0,
       card.classList.toggle("is-active", index === active);
     });
 
-    const activeCard = cards[active];
     if (activeCard) {
-      const centerOffset = viewport.clientWidth / 2 - (activeCard.offsetLeft + activeCard.offsetWidth / 2);
       track.style.transform = `translateX(${centerOffset}px)`;
     }
   };

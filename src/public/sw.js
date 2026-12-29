@@ -1,5 +1,5 @@
 /* Find that song: service worker sin dependencias. */
-const CACHE_NAME = "find-that-song-v50";
+const CACHE_NAME = "find-that-song-v59";
 const CACHE_PREFIX = "find-that-song-";
 
 const SHELL_URLS = [
@@ -49,7 +49,14 @@ async function precacheBundledAssets(cache) {
     urls.add(url.href);
   }
 
-  await Promise.allSettled([...urls].map((href) => cache.add(href)));
+  await Promise.allSettled(
+    [...urls].map((href) => {
+      const url = new URL(href);
+      /* Evita que un servidor de desarrollo entregue el modulo HMR en lugar del CSS. */
+      const headers = url.pathname.endsWith(".css") ? { Accept: "text/css,*/*;q=0.1" } : undefined;
+      return cache.add(new Request(href, { headers }));
+    })
+  );
 }
 
 self.addEventListener("install", (event) => {
