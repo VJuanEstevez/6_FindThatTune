@@ -1,25 +1,17 @@
 /* Find That Song: puntos de entrada de estilos (orden de cascada = orden de importacion). */
-@import "@fontsource-variable/jost";
-@import "@fontsource-variable/source-sans-3";
-@import "./base.css";
-@import "./drawer.css";
-@import "./header.css";
-@import "./tab-bar.css";
+/* Estilos no criticos: se cargan de forma diferida desde index.html. */
 @import "./home.css";
-@import "./cards.css";
 @import "./search.css";
 @import "./carousel.css";
 @import "./buttons.css";
 @import "./favorite-popover.css";
 @import "./album-list.css";
-@import "./themes.css";
 @import "./modal-settings.css";
 @import "./onboarding.css";
 @import "./modal-artist.css";
 @import "./deck.css";
 @import "./formats.css";
 @import "./deck-controls.css";
-@import "./utilities.css";
 @import "./player.css";
 @import "./modal-lyrics.css";
 @import "./player-queue.css";
@@ -28,4 +20,3 @@
 @import "./scores.css";
 @import "./responsive.css";
 @import "./responsive-mobile.css";
-@import "./accessibility.css";

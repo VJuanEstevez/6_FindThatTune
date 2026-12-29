@@ -437,7 +437,14 @@ const startRound = async (reset = false) => {
   }
 };
 
+let artistsRequested = false;
+
 const populateArtists = () => {
+  if (artistsRequested) {
+    return;
+  }
+  artistsRequested = true;
+
   fetchTrendingSongs()
     .then((songs) => {
       const artists = [...new Set(songs.map((song) => song.artist).filter(Boolean))].sort((a, b) =>
@@ -469,7 +476,6 @@ export const initGame = () => {
   });
   fillGenreSelect(genreSelect, "all");
   subscribeGenres(() => fillGenreSelect(genreSelect, genreSelect.value));
-  populateArtists();
   initGhostAutocomplete(artistInput, () => artistSuggestions);
 
   modeSelect.addEventListener("change", () => {
@@ -534,20 +540,28 @@ export const initGame = () => {
     renderScores();
   });
 
-  document.addEventListener("viewchange", (event) => {
+  const handleViewChange = (viewName) => {
     stopAudio();
-    if (event.detail.view !== "game") {
+    if (viewName !== "game") {
       moveDeckHome();
+      return;
     }
-    if (event.detail.view === "game") {
-      startArea.hidden = false;
-      if (gameHeading) {
-        gameHeading.hidden = false;
-      }
-      board.hidden = true;
-      feedback.hidden = true;
-    
-      roundNumberText.hidden = true;
+
+    startArea.hidden = false;
+    if (gameHeading) {
+      gameHeading.hidden = false;
     }
+    board.hidden = true;
+    feedback.hidden = true;
+    roundNumberText.hidden = true;
+    populateArtists();
+  };
+
+  document.addEventListener("viewchange", (event) => {
+    handleViewChange(event.detail.view);
   });
+
+  if (document.body.dataset.view === "game") {
+    handleViewChange("game");
+  }
 };

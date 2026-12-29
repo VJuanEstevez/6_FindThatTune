@@ -1,5 +1,5 @@
 /* =========================================================
-   Responsive
+   Responsive (reglas no criticas)
    ========================================================= */
 @media (min-width: 60rem) {
   .home[data-view="player"] {
@@ -27,45 +27,6 @@
 }
 
 @media (min-width: 48rem) and (max-width: 75rem) {
-  :root {
-    --size-drawer: 4.5rem;
-  }
-
-  .drawer {
-    padding-inline: var(--space-2);
-    align-items: center;
-  }
-
-  .drawer__brand {
-    justify-content: center;
-    padding-inline: 0;
-  }
-
-  .drawer__title,
-  .nav-link__label,
-  .settings-button__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .drawer__nav,
-  .drawer__footer {
-    width: 100%;
-  }
-
-  .nav-link,
-  .settings-button {
-    justify-content: center;
-    padding-inline: 0;
-  }
-
   .player-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
   }
@@ -81,17 +42,9 @@
   :root {
     --grid-columns: 1;
   }
-
-  .home__title {
-    font-size: 1.75rem;
-  }
 }
 
 @media (max-width: 60rem) {
-  .main {
-    overflow-y: auto;
-  }
-
   .home[data-view="player"] {
     height: auto;
     min-height: 0;
@@ -116,39 +69,3 @@
     flex-wrap: wrap;
   }
 }
-
-@media (min-width: 48rem) {
-  /* Slider de Inicio un 20% más alto: portada (17.28rem) + padding de la tarjeta */
-  .album-slide .album-card {
-    min-height: calc((17.28rem + var(--space-5) * 2) * 1.2);
-  }
-}
-
-@media (min-width: 48.0625rem) {
-  :root {
-    --size-header: 0rem;
-  }
-
-  .header {
-    display: none;
-  }
-}
-
-@media (max-width: 48rem) {
-  :root {
-    --size-drawer: 0rem;
-  }
-
-  .dashboard {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .header__logo {
-    display: grid;
-  }
-
-  .drawer {
-    display: none;
-  }
-}
-

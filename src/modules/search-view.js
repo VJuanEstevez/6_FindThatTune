@@ -322,9 +322,17 @@ export const initSearchView = () => {
     state.selection = fillGenreSelect(genreSelect, state.selection, [buildListingGroup()]);
   });
 
-  document.addEventListener("viewchange", (event) => {
-    if (event.detail.view === "search" && !loaded && !state.query) {
+  const loadIfActive = () => {
+    if (!loaded && !state.query && document.body.dataset.view === "search") {
       loadResults();
     }
+  };
+
+  document.addEventListener("viewchange", (event) => {
+    if (event.detail.view === "search") {
+      loadIfActive();
+    }
   });
+
+  loadIfActive();
 };

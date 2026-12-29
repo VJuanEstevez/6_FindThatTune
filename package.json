@@ -29,15 +29,13 @@
   "packageManager": "pnpm@12.21.0",
   "type": "module",
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "gh-pages": "^6.3.0",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
+    "postcss-nested": "^9.0.1",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^36.0.1",
     "vite": "^8.3.8"
-  },
-  "dependencies": {
-    "@fontsource-variable/jost": "^5.3.1",
-    "@fontsource-variable/source-sans-3": "^5.3.2"
   }
 }

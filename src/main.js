@@ -1,33 +1,23 @@
 import { initNavigation } from "./modules/navigation.js";
-import { initSearch } from "./modules/search.js";
 import { initTheme } from "./modules/theme.js";
 import { initAlbumSlider } from "./modules/album-slider.js";
-import { initSearchView } from "./modules/search-view.js";
 import { initGridColumns } from "./modules/grid-columns.js";
-import { loadGenres } from "./modules/genres.js";
 import { initMarquee } from "./modules/marquee.js";
 import { initFavorites } from "./modules/favorites.js";
-import { initFavoritesView } from "./modules/favorites-view.js";
-import { initPlayer } from "./modules/player.js";
-import { initPlayerView } from "./modules/player-view.js";
-import { initArtistModal } from "./modules/artist-modal.js";
-import { initGame } from "./modules/game.js";
 import { initPwa } from "./modules/pwa.js";
 import { initOnboarding } from "./modules/onboarding.js";
+import { loadView } from "./modules/view-loader.js";
 
 initFavorites();
 initMarquee();
-initArtistModal();
-initPlayer();
 initNavigation();
-initSearch();
 initTheme();
 initAlbumSlider();
-initSearchView();
-initFavoritesView();
-initPlayerView();
 initGridColumns();
-initGame();
-loadGenres();
 initPwa();
 initOnboarding();
+
+// Las vistas secundarias se cargan bajo demanda al navegar a ellas.
+document.addEventListener("viewchange", (event) => {
+  loadView(event.detail.view);
+});

@@ -1,7 +1,8 @@
 import { CAROUSEL_TILE_SIZES, createTile, createRow } from "./album-card.js";
 import { renderCarousel } from "./album-carousel.js";
 import { getFavorites, subscribeFavorites } from "./favorites.js";
-import { canonicalizeGenre, isExcludedGenre } from "./genres.js";
+import { canonicalizeGenre, isExcludedGenre } from "./genre-rules.js";
+import { initSearchForm } from "./search-form.js";
 
 const grid = document.querySelector("[data-favorites-grid]");
 const genreSelect = document.querySelector("[data-favorites-genre]");
@@ -51,11 +52,6 @@ const filteredItems = () => {
     return items;
   }
   return items.filter((item) => canonicalizeGenre(item.genre) === state.genre);
-};
-
-export const setFavoritesQuery = (query) => {
-  state.query = query.trim();
-  render();
 };
 
 const populateGenres = () => {
@@ -115,6 +111,12 @@ export const initFavoritesView = () => {
   if (!grid || !genreSelect || !typeSelect) {
     return;
   }
+
+  const searchInput = initSearchForm('[data-search-form="favorites"]');
+  searchInput?.addEventListener("input", () => {
+    state.query = searchInput.value.trim();
+    render();
+  });
 
   typeSelect.addEventListener("change", () => {
     state.type = typeSelect.value;

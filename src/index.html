@@ -10,7 +10,22 @@
     <title>Find that song</title>
 
     <meta name="theme-color" content="#0b0b12" />
+    <link
+      rel="preload"
+      href="/fonts/jost-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/source-sans-3-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Find that song" />
@@ -25,8 +40,9 @@
     <link
       rel="preload"
       as="fetch"
-      href="https://itunes.apple.com/es/rss/topalbums/limit=200/json"
+      href="https://itunes.apple.com/es/rss/topalbums/limit=30/json"
       crossorigin
+      fetchpriority="high"
     />
     <link rel="stylesheet" href="./css/main.css" />
     <script>
@@ -42,6 +58,7 @@
         // Sin acceso a localStorage se mantiene el tema por defecto.
       }
     </script>
+  <!-- inject:critical-css -->
   </head>
 
   <body>
@@ -55,6 +72,12 @@
               <img
                 class="drawer__logo-image"
                 src="./icons/logo.png"
+                srcset="
+                  ./icons/logo-48.webp 48w,
+                  ./icons/logo-64.webp 64w,
+                  ./icons/logo-96.webp 96w
+                "
+                sizes="3.75rem"
                 alt=""
                 width="96"
                 height="96"
@@ -230,6 +253,12 @@
               <img
                 class="header__logo-image"
                 src="./icons/logo.png"
+                srcset="
+                  ./icons/logo-48.webp 48w,
+                  ./icons/logo-64.webp 64w,
+                  ./icons/logo-96.webp 96w
+                "
+                sizes="2.25rem"
                 alt=""
                 width="96"
                 height="96"
@@ -1594,7 +1623,18 @@
       <div class="onboarding__body">
         <section class="onboarding-step" data-onboarding-step>
           <span class="onboarding-step__icon onboarding-step__icon--logo" aria-hidden="true">
-            <img src="./icons/logo.png" alt="" width="96" height="96" />
+            <img
+              src="./icons/logo.png"
+              srcset="
+                ./icons/logo-48.webp 48w,
+                ./icons/logo-64.webp 64w,
+                ./icons/logo-96.webp 96w
+              "
+              sizes="4rem"
+              alt=""
+              width="96"
+              height="96"
+            />
           </span>
           <h2 class="onboarding-step__title" id="onboarding-step-title-1">
             Bienvenido a Find That Song

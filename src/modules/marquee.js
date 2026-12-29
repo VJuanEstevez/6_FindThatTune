@@ -1,28 +1,9 @@
 const OFFSET_PROPERTY = "--marquee-offset";
 const registered = new Set();
 const pending = new Set();
-let frame = 0;
+let readFrame = 0;
 
-const flush = () => {
-  frame = 0;
-  const elements = [...pending];
-  pending.clear();
-
-  // Primera fase: solo lecturas de layout (una unica redistribucion por lote).
-  const measurements = [];
-  elements.forEach((element) => {
-    if (!element.isConnected) {
-      registered.delete(element);
-      return;
-    }
-    const text = element.querySelector(".marquee__text");
-    if (!text) {
-      return;
-    }
-    measurements.push([element, Math.ceil(text.scrollWidth - element.clientWidth)]);
-  });
-
-  // Segunda fase: solo escrituras de estilo/clase.
+const writeMeasurements = (measurements) => {
   measurements.forEach(([element, overflow]) => {
     const hasOverflow = overflow > 1;
     element.classList.toggle("has-overflow", hasOverflow);
@@ -34,10 +15,36 @@ const flush = () => {
   });
 };
 
+const readMeasurements = () => {
+  readFrame = 0;
+  const elements = [...pending];
+  pending.clear();
+
+  // Las lecturas se diferencian al siguiente frame de animacion para no
+  // forzar una redistribucion sincrona tras cambios previos en el DOM.
+  requestAnimationFrame(() => {
+    const measurements = [];
+    elements.forEach((element) => {
+      if (!element.isConnected) {
+        registered.delete(element);
+        return;
+      }
+      const text = element.querySelector(".marquee__text");
+      if (!text) {
+        return;
+      }
+      measurements.push([element, Math.ceil(text.scrollWidth - element.clientWidth)]);
+    });
+
+    // Las escrituras se realizan en un frame posterior a las lecturas.
+    requestAnimationFrame(() => writeMeasurements(measurements));
+  });
+};
+
 const schedule = (element) => {
   pending.add(element);
-  if (frame === 0) {
-    frame = requestAnimationFrame(flush);
+  if (readFrame === 0) {
+    readFrame = requestAnimationFrame(readMeasurements);
   }
 };
 
@@ -73,8 +80,8 @@ export const initMarquee = () => {
         registered.delete(element);
       }
     });
-    if (frame === 0) {
-      frame = requestAnimationFrame(flush);
+    if (readFrame === 0) {
+      readFrame = requestAnimationFrame(readMeasurements);
     }
   };
 

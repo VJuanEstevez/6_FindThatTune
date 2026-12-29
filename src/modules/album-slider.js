@@ -1,10 +1,9 @@
-import { fetchTrendingArtists } from "./albums.js";
-import { playTrack } from "./player.js";
-import { openArtist } from "./artist-modal.js";
+import { fetchTrendingArtists } from "./itunes-feed.js";
+import { playTrack, openArtist } from "./lazy-media.js";
 import { createFavoriteButton, syncFavoriteButtons } from "./album-card.js";
 import { subscribeFavorites } from "./favorites.js";
 import { setMarqueeText } from "./marquee.js";
-import { setArtwork } from "./artwork.js";
+import { ambientArtwork, setArtwork } from "./artwork.js";
 
 const FEATURE_SIZES = "(max-width: 48rem) 14rem, 17rem";
 
@@ -45,10 +44,6 @@ const createIcon = (paths) => {
 const createSlide = (album, index, queue) => {
   const slide = create("li", "album-slide");
   const card = create("article", "album-card ambient-blur");
-  card.style.setProperty(
-    "--ambient-image",
-    `url("${album.artwork.replace(/\/\d+x\d+bb\.jpg$/, "/100x100bb.jpg")}")`,
-  );
 
   const cover = document.createElement("button");
   cover.type = "button";
@@ -133,7 +128,18 @@ const goTo = (index) => {
   }
 
   slides.forEach((slide, slideIndex) => {
-    slide.inert = slideIndex !== currentIndex;
+    const isActive = slideIndex === currentIndex;
+    slide.inert = !isActive;
+    const card = slide.querySelector(".album-card");
+    if (!card) {
+      return;
+    }
+    if (isActive) {
+      const ambient = ambientArtwork(albums[currentIndex].artwork);
+      card.style.setProperty("--ambient-image", `url("${ambient}")`);
+    } else {
+      card.style.removeProperty("--ambient-image");
+    }
   });
   dots.forEach((dot, dotIndex) => {
     const isActive = dotIndex === currentIndex;

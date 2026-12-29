@@ -324,6 +324,7 @@ export const initPlayer = () => {
     if (event.target.closest("button, input, .player__info, .player__queue")) {
       return;
     }
+    document.body.dataset.playerDeckType = "album";
     showView("player");
     document.dispatchEvent(new CustomEvent("playeropen", { detail: { type: "album" } }));
   });
@@ -344,9 +345,15 @@ export const initPlayer = () => {
   audio.addEventListener("pause", () => setPlaying(false));
   audio.addEventListener("ended", () => step(1));
 
+  const syncVisibility = (viewName) => {
+    player.hidden = viewName === "player";
+  };
+
   document.addEventListener("viewchange", (event) => {
-    player.hidden = event.detail.view === "player";
+    syncVisibility(event.detail.view);
   });
+
+  syncVisibility(document.body.dataset.view ?? "");
 
   artist.addEventListener("click", () => {
     if (currentItem) {

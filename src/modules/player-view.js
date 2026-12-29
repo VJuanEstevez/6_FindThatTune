@@ -12,7 +12,7 @@ import { openArtist } from "./artist-modal.js";
 import { refreshMarquee, setMarqueeText } from "./marquee.js";
 import { isFavorite, subscribeFavorites, toggleFavorite } from "./favorites.js";
 import { shareItem } from "./share.js";
-import { setArtwork } from "./artwork.js";
+import { ambientArtwork, setArtwork } from "./artwork.js";
 
 const VINYL_SIZE = "6.7rem";
 const POSTER_SIZE = "(max-width: 32rem) 72vw, 19rem";
@@ -140,7 +140,7 @@ const render = () => {
 
   deck.style.setProperty(
     "--ambient-image",
-    `url("${track?.artwork.replace(/\/\d+x\d+bb\.jpg$/, "/100x100bb.jpg") ?? PLACEHOLDER}")`,
+    `url("${ambientArtwork(track?.artwork ?? PLACEHOLDER)}")`,
   );
   deck.classList.toggle("is-playing", playing);
   toggleButton.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
@@ -322,6 +322,7 @@ export const initPlayerView = () => {
   document.querySelector("[data-deck-prev]").addEventListener("click", () => skipTrack(-1));
   document.querySelector("[data-deck-next]").addEventListener("click", () => skipTrack(1));
 
+  setDeckType(document.body.dataset.playerDeckType ?? "vinyl");
   subscribePlayer(render);
   render();
 };

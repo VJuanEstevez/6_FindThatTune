@@ -1,6 +1,5 @@
 import { getItemId, isFavorite, toggleFavorite } from "./favorites.js";
-import { playTrack } from "./player.js";
-import { openArtist } from "./artist-modal.js";
+import { playTrack, openArtist } from "./lazy-media.js";
 import { setMarqueeText } from "./marquee.js";
 import { setArtwork } from "./artwork.js";
 

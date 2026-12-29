@@ -1,27 +1,6 @@
 /* =========================================================
    Modal de discografía del artista
    ========================================================= */
-.artist-link {
-  display: inline-flex;
-  align-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0 var(--space-1);
-  border: 0;
-  background-color: transparent;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  text-align: left;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-
-  &:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-
 .artist-dialog {
   width: min(34rem, calc(100vw - 2rem));
   max-height: 85dvh;
