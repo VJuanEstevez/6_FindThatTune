@@ -49,6 +49,7 @@ const loadGame = once("game", async () => {
     import("./game.js"),
     import("./genres.js"),
     ensureMedia(),
+    loadPlayer(),
   ]);
   genres.loadGenres();
   game.initGame();

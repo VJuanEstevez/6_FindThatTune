@@ -73,6 +73,11 @@
   width: 100%;
 }
 
+.game__deck [data-deck-prev],
+.game__deck [data-deck-next] {
+  display: none;
+}
+
 .game__deck .deck {
   width: 80%;
   max-width: 80%;

@@ -1,3 +1,5 @@
+import { attachCarouselGestures } from "./carousel-gestures.js";
+
 const create = (tag, className, text) => {
   const element = document.createElement(tag);
   if (className) {
@@ -100,6 +102,14 @@ export const renderCarousel = (container, items, createCard, { initialIndex = 0,
       },
       true,
     );
+  });
+
+  attachCarouselGestures({
+    viewport,
+    step: setActive,
+    count: cards.length,
+    getActive: () => active,
+    signal,
   });
 
   prevButton.addEventListener("click", () => setActive(active - 1), { signal });

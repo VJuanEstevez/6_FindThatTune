@@ -10,7 +10,7 @@
 
 @media (min-width: 60rem) and (max-height: 50rem) {
   .deck__stage {
-    min-height: 14rem;
+    min-height: 0;
   }
 }
 

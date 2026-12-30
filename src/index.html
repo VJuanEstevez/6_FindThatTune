@@ -418,17 +418,6 @@
                   </select>
                 </label>
 
-                <label class="search-field" data-decade-field>
-                  <span class="search-field__label">Década</span>
-                  <select class="search-field__select" data-decade-select>
-                    <option value="all">Todas las décadas</option>
-                    <option value="70s">Años 70</option>
-                    <option value="80s">Años 80</option>
-                    <option value="90s">Años 90</option>
-                    <option value="2000s">Años 2000</option>
-                  </select>
-                </label>
-
                 <fieldset class="view-switch">
                   <legend class="visually-hidden">Vista de resultados</legend>
                   <label class="view-switch__option">
@@ -806,6 +795,25 @@
                     <button
                       class="deck__button"
                       type="button"
+                      data-deck-lyrics
+                      aria-label="Ver letra de la canción"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+                      </svg>
+                    </button>
+                    <button
+                      class="deck__button"
+                      type="button"
                       data-deck-prev
                       aria-label="Canción anterior"
                     >
@@ -847,25 +855,22 @@
                         <rect x="14" y="5" width="4" height="14" rx="1" />
                       </svg>
                     </button>
-                     <button
-                       class="deck__button"
-                       type="button"
-                       data-deck-lyrics
-                       aria-label="Ver letra de la canción"
-                     >
-                       <svg
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.75"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true"
-                         focusable="false"
-                       >
-                         <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
-                       </svg>
-                     </button>
+                    <button
+                      class="deck__button"
+                      type="button"
+                      data-deck-next
+                      aria-label="Canción siguiente"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        stroke="none"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M5 6v12l7-6-7-6Zm8 0v12l7-6-7-6Z" />
+                      </svg>
+                    </button>
                     <button
                       class="deck__button"
                       type="button"
@@ -887,22 +892,6 @@
                         <circle cx="6" cy="12" r="3" />
                         <circle cx="18" cy="19" r="3" />
                         <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
-                      </svg>
-                    </button>
-                    <button
-                      class="deck__button"
-                      type="button"
-                      data-deck-next
-                      aria-label="Canción siguiente"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="none"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <path d="M5 6v12l7-6-7-6Zm8 0v12l7-6-7-6Z" />
                       </svg>
                     </button>
                   </div>
@@ -1152,6 +1141,25 @@
             <button
               class="player__button"
               type="button"
+              data-player-lyrics
+              aria-label="Ver letra de la canción"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+              </svg>
+            </button>
+            <button
+              class="player__button"
+              type="button"
               data-player-prev
               aria-label="Canción anterior"
             >
@@ -1212,9 +1220,9 @@
             <button
               class="player__button"
               type="button"
-              data-player-queue-toggle
-              aria-label="Próximas canciones"
-              aria-expanded="false"
+              data-player-share
+              aria-label="Compartir canción"
+              disabled
             >
               <svg
                 viewBox="0 0 24 24"
@@ -1222,17 +1230,16 @@
                 stroke="currentColor"
                 stroke-width="1.75"
                 stroke-linecap="round"
+                stroke-linejoin="round"
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M4 6h16M4 12h16M4 18h10" />
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
               </svg>
             </button>
-          </div>
-
-          <div class="player__queue" data-player-queue hidden>
-            <p class="player__queue-title">Cola de reproducción</p>
-            <ul class="player__queue-list" data-player-queue-list></ul>
           </div>
         </section>
       </div>

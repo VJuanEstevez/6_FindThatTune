@@ -1,11 +1,9 @@
 import {
-  DECADES,
   fetchNewAlbums,
   fetchNewSongs,
   fetchTrendingArtists,
   fetchTrendingSongArtists,
   genreMatches,
-  getReleaseYear,
   searchByGenre,
   searchCatalog,
 } from "./albums.js";
@@ -25,7 +23,6 @@ const grid = document.querySelector("[data-album-grid]");
 const pagination = document.querySelector("[data-album-pagination]");
 const genreSelect = document.querySelector("[data-genre-select]");
 const entitySelect = document.querySelector("[data-entity-select]");
-const decadeSelect = document.querySelector("[data-decade-select]");
 const viewInputs = document.querySelectorAll('input[name="view-mode"]');
 
 const LIST_OPTIONS = [["trending", "Tendencias"]];
@@ -34,7 +31,6 @@ const state = {
   selection: "list:trending",
   entity: "albums",
   category: "trending",
-  decade: "all",
   genre: "all",
   mode: "cards",
   query: "",
@@ -75,16 +71,9 @@ const buildListingGroup = () => {
 };
 
 const filteredItems = () => {
-  const range = DECADES[state.decade];
   return items.filter((item) => {
     if (state.genre !== "all" && !genreMatches(state.genre, item.genre)) {
       return false;
-    }
-    if (range) {
-      const year = getReleaseYear(item);
-      if (!year || year < range[0] || year > range[1]) {
-        return false;
-      }
     }
     return true;
   });
@@ -277,11 +266,6 @@ export const initSearchView = () => {
 
   entitySelect?.addEventListener("change", () => {
     state.entity = entitySelect.value;
-    loadResults();
-  });
-
-  decadeSelect?.addEventListener("change", () => {
-    state.decade = decadeSelect.value;
     loadResults();
   });
 

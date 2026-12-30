@@ -35,6 +35,8 @@ const deckFavorite = document.querySelector("[data-deck-favorite]");
 const toggleButton = document.querySelector("[data-deck-toggle]");
 const lyricsButton = document.querySelector("[data-deck-lyrics]");
 const deckShare = document.querySelector("[data-deck-share]");
+const playerLyricsButton = document.querySelector("[data-player-lyrics]");
+const playerShare = document.querySelector("[data-player-share]");
 const lyricsDialog = document.querySelector("#lyrics-dialog");
 const lyricsClose = document.querySelector("[data-lyrics-close]");
 const lyricsContent = document.querySelector("[data-lyrics-content]");
@@ -123,6 +125,18 @@ const syncFavoriteButton = () => {
   );
 };
 
+const syncShareButton = (button) => {
+  if (!button) {
+    return;
+  }
+  const track = getCurrentTrack();
+  button.disabled = !track;
+  button.setAttribute(
+    "aria-label",
+    track ? `Compartir ${track.title} de ${track.artist}` : "Compartir canción"
+  );
+};
+
 const render = () => {
   const track = getCurrentTrack();
   const playing = isPlaying();
@@ -144,13 +158,8 @@ const render = () => {
   );
   deck.classList.toggle("is-playing", playing);
   toggleButton.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
-  if (deckShare) {
-    deckShare.disabled = !track;
-    deckShare.setAttribute(
-      "aria-label",
-      track ? `Compartir ${track.title} de ${track.artist}` : "Compartir canción"
-    );
-  }
+  syncShareButton(deckShare);
+  syncShareButton(playerShare);
   syncFavoriteButton();
   renderUpNext();
 };
@@ -299,6 +308,7 @@ export const initPlayerView = () => {
   if (lyricsButton) {
     lyricsButton.addEventListener("click", openLyrics);
   }
+  playerLyricsButton?.addEventListener("click", openLyrics);
   if (lyricsClose) {
     lyricsClose.addEventListener("click", () => lyricsDialog?.close());
   }
@@ -313,12 +323,14 @@ export const initPlayerView = () => {
   subscribeFavorites(syncFavoriteButton);
 
   toggleButton.addEventListener("click", togglePlayback);
-  deckShare?.addEventListener("click", () => {
+  const shareCurrentTrack = () => {
     const track = getCurrentTrack();
     if (track) {
       shareItem(track);
     }
-  });
+  };
+  deckShare?.addEventListener("click", shareCurrentTrack);
+  playerShare?.addEventListener("click", shareCurrentTrack);
   document.querySelector("[data-deck-prev]").addEventListener("click", () => skipTrack(-1));
   document.querySelector("[data-deck-next]").addEventListener("click", () => skipTrack(1));
 

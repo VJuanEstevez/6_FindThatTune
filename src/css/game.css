@@ -2,11 +2,13 @@
    Juego: Adivina la canción
    ========================================================= */
 .game {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   gap: var(--space-4);
   min-width: 0;
   max-width: 75rem;
+  min-height: calc(100vh - var(--size-header) - var(--space-5) * 3);
 }
 
 .game__header-actions {

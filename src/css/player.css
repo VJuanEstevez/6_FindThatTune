@@ -5,19 +5,6 @@
   cursor: pointer;
 }
 
-.player__queue {
-  position: absolute;
-  bottom: calc(100% + var(--space-2));
-  right: var(--space-4);
-  width: min(20rem, calc(100vw - 2rem));
-  padding: var(--space-3);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  background-color: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-dialog);
-}
-
 body[data-view="game"] .player {
   display: none;
 }

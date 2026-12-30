@@ -94,7 +94,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 20rem;
+  min-height: 0;
   view-transition-name: deck-stage;
 }
 

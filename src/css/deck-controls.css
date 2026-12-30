@@ -18,8 +18,8 @@
 
 .deck__favorite {
   flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 1.6875rem;
+  height: 1.6875rem;
 }
 
 .favorite-button:disabled {

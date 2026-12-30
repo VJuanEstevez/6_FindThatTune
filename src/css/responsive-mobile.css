@@ -1,4 +1,21 @@
 @media (max-width: 48rem) {
+  .home[data-view="game"] {
+    overflow-y: auto;
+  }
+
+  .game__result {
+    margin-top: calc(var(--size-header) + var(--space-5) + 2rem);
+  }
+
+  .game__button--next,
+  [data-game-round-action] {
+    margin-bottom: calc(var(--size-tab-bar) + env(safe-area-inset-bottom, 0px) + var(--space-5));
+  }
+
+  .game__deck .deck {
+    width: 100%;
+    max-width: 100%;
+  }
   .game__feedback {
     bottom: calc(var(--size-tab-bar) + env(safe-area-inset-bottom, 0px) + var(--space-4));
   }
@@ -14,7 +31,7 @@
   }
 
   .deck__stage {
-    min-height: 16rem;
+    min-height: 0;
   }
 
   .home[data-view="player"] {
@@ -44,17 +61,16 @@
     justify-content: flex-start;
   }
 
-  .search-filters > .search-field:first-child,
-  .search-filters > [data-decade-field] {
+  .search-filters > .search-field:first-child {
     flex: 1 1 100%;
   }
 
   .search-filters > .search-field:nth-child(2) {
-    flex: 0 1 70%;
+    flex: 0 1 auto;
   }
 
   .search-filters > .view-switch {
-    margin-left: auto;
+    margin-left: var(--space-2);
   }
 
   .track-row {

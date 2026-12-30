@@ -1043,8 +1043,8 @@ button.marquee--on-hover {
 .favorite-button {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.0625rem;
+  height: 2.0625rem;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 50%;
@@ -1319,7 +1319,7 @@ button.marquee--on-hover {
   gap: var(--space-2);
 }
 
-/* ---------- player-queue.css (botones del mini-player) ---------- */
+/* ---------- player__button (botones del mini-player) ---------- */
 .player__button {
   display: grid;
   place-items: center;

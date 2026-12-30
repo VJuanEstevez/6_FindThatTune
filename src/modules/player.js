@@ -12,9 +12,6 @@ const progress = document.querySelector("[data-player-progress]");
 const toggleButton = document.querySelector("[data-player-toggle]");
 const prevButton = document.querySelector("[data-player-prev]");
 const nextButton = document.querySelector("[data-player-next]");
-const queueToggle = document.querySelector("[data-player-queue-toggle]");
-const queuePanel = document.querySelector("[data-player-queue]");
-const queueList = document.querySelector("[data-player-queue-list]");
 
 const audio = new Audio();
 const previewCache = new Map();
@@ -94,9 +91,6 @@ const updateInfo = (item) => {
   setArtwork(cover, item.artwork, "3.5rem");
   cover.alt = `Portada de ${item.title}`;
   progress.value = "0";
-  if (queuePanel && !queuePanel.hidden) {
-    renderQueuePanel();
-  }
   notify();
 };
 
@@ -230,77 +224,6 @@ export const playQueueIndex = (index) => {
   loadAndPlay();
 };
 
-const renderQueuePanel = () => {
-  const indices = [];
-  const seen = new Set();
-  const pastIndices = new Set();
-  const addIndex = (index) => {
-    if (!seen.has(index)) {
-      seen.add(index);
-      indices.push(index);
-    }
-  };
-
-  const previousCount = Math.min(2, Math.max(0, queue.length - 1));
-  for (let offset = previousCount; offset >= 1; offset -= 1) {
-    const index = (currentIndex - offset + queue.length) % queue.length;
-    pastIndices.add(index);
-    addIndex(index);
-  }
-
-  const upcomingCount = Math.min(5, Math.max(0, queue.length - 1));
-  for (let offset = 1; offset <= upcomingCount; offset += 1) {
-    addIndex((currentIndex + offset) % queue.length);
-  }
-
-  if (indices.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "player__queue-empty";
-    empty.textContent = "No hay más canciones en la cola.";
-    queueList.replaceChildren(empty);
-    return;
-  }
-
-  const rows = indices.map((index) => {
-    const item = queue[index];
-    const isPast = pastIndices.has(index);
-    const li = document.createElement("li");
-    if (isPast) {
-      li.className = "is-past";
-    }
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "player__queue-item";
-    button.setAttribute("aria-label", `Reproducir ${item.title}`);
-
-    const number = document.createElement("span");
-    number.textContent = String(item.rank ?? index + 1).padStart(2, "0");
-    const name = document.createElement("span");
-    name.className = "player__queue-name marquee";
-    setMarqueeText(name, item.title);
-
-    button.append(number, name);
-    button.addEventListener("click", () => {
-      playQueueIndex(index);
-      toggleQueuePanel(false);
-    });
-    li.append(button);
-    return li;
-  });
-
-  queueList.replaceChildren(...rows);
-};
-
-const toggleQueuePanel = (force) => {
-  const open = force ?? queuePanel.hidden;
-  queuePanel.hidden = !open;
-  queueToggle.setAttribute("aria-expanded", String(open));
-  if (open) {
-    renderQueuePanel();
-  }
-};
-
 export const initPlayer = () => {
   if (!player || !audio) {
     return;
@@ -309,19 +232,9 @@ export const initPlayer = () => {
   toggleButton.addEventListener("click", togglePlayback);
   prevButton.addEventListener("click", () => step(-1));
   nextButton.addEventListener("click", () => step(1));
-  queueToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    toggleQueuePanel();
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!player.contains(event.target)) {
-      toggleQueuePanel(false);
-    }
-  });
 
   player.addEventListener("click", (event) => {
-    if (event.target.closest("button, input, .player__info, .player__queue")) {
+    if (event.target.closest("button, input, .player__info")) {
       return;
     }
     document.body.dataset.playerDeckType = "album";

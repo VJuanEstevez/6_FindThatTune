@@ -301,6 +301,7 @@ const handleAnswer = (option, button) => {
     answerBlock.hidden = true;
   }
   nextButton.hidden = true;
+  result.scrollIntoView({ block: "start", behavior: "smooth" });
   feedback.hidden = false;
   if (roundActionButton) {
     roundActionButton.textContent = "Siguiente ronda";

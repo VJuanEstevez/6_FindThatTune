@@ -14,8 +14,16 @@
 }
 
 .home[data-view="player"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   padding-bottom: var(--space-5);
   view-transition-name: view-player;
+}
+
+.home[data-view="player"] > .player-layout {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .home[data-view="search"] .album-grid,

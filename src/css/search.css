@@ -3,7 +3,7 @@
    ========================================================= */
 .search-filters {
   display: flex;
-  align-self: flex-start;
+  align-self: flex-end;
   align-items: end;
   justify-content: flex-end;
   flex: none;
@@ -102,6 +102,18 @@
 
 .album-grid > .album-slider__status {
   grid-column: 1 / -1;
+}
+
+.home[data-view="search"] .home__heading,
+.home[data-view="favorites"] .home__heading {
+  align-items: flex-end;
+  position: sticky;
+  top: var(--size-header);
+  z-index: 5;
+  padding-block: var(--space-3);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
 }
 
 /* Buscador de sección (Buscar y Favoritos) */

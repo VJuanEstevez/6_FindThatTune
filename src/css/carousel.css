@@ -16,6 +16,15 @@
 .album-carousel__viewport {
   overflow: hidden;
   padding-block: var(--space-4);
+  /* El dedo gobierna el swipe horizontal (gestos en JS) y la página
+     conserva el scroll vertical. */
+  touch-action: pan-y;
+}
+
+.album-carousel__viewport.is-dragging,
+.album-carousel__viewport.is-dragging .album-carousel__card {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .album-carousel__track {
